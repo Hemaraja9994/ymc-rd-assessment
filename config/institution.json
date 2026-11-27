@@ -1,0 +1,1371 @@
+{
+ "name": "Yenepoya Medical College",
+ "shortName": "YMC",
+ "parent": "Yenepoya (Deemed to be University), Mangaluru, Karnataka, India",
+ "office": "Office of the Principal/Dean",
+ "committee": "Research & Development Committee",
+ "exercise": "Department-wise Research Assessment 2027",
+ "reference": "Notice dated 19.11.2026",
+ "visitWindow": [
+  "2027-01-04",
+  "2027-01-16"
+ ],
+ "reportDue": "2027-01-30",
+ "logo": "assets/logo.png",
+ "colors": {
+  "navy": "#1B2A4A",
+  "orange": "#F5A318",
+  "green": "#7AC143",
+  "teal": "#0E5F73"
+ },
+ "groups": [
+  "Pre-clinical",
+  "Para-clinical",
+  "Clinical — medical & allied",
+  "Clinical — surgical & allied",
+  "Super-speciality — medical",
+  "Super-speciality — surgical",
+  "Allied health & support"
+ ],
+ "teams": 6,
+ "departments": [
+  {
+   "code": "ANAT",
+   "id": "anat",
+   "name": "Anatomy",
+   "group": "Pre-clinical",
+   "inMappingSheet": true,
+   "faculty": 18,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Professor": 6,
+    "Residents": 1,
+    "Tutors": 9
+   },
+   "priorityStated": 10,
+   "idStated": 9,
+   "collabStated": 8,
+   "areas": [
+    "Anthrolopology",
+    "Radiology",
+    "Histology",
+    "Gross Anatomy",
+    "Medical Education",
+    "histology,",
+    "Preventive Healthcare and Health Promotion",
+    "Medical education",
+    "Non-Communicable Disease Prevention and Community Screening",
+    "Radiological anatomy",
+    "Gross Anatomy and Head & Neck",
+    "Surgery",
+    "Radiological Anatomy",
+    "Anthropolgy"
+   ],
+   "idAreas": [
+    "Forensic Medicine, Radiology, Incubator Technology",
+    "Ethics, Molecular Biology,",
+    "Radiology, Pathology, Medical education unit, Yenepoya Research Centre",
+    "cancer prevention early detection,nutrition related",
+    "Forensic Medicine, Radiology",
+    "ethics"
+   ]
+  },
+  {
+   "code": "PHYS",
+   "id": "phys",
+   "name": "Physiology",
+   "group": "Pre-clinical",
+   "inMappingSheet": true,
+   "faculty": 9,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Associate Prof": 2,
+    "Professor": 3,
+    "Residents": 1,
+    "Tutors": 1
+   },
+   "priorityStated": 8,
+   "idStated": 0,
+   "collabStated": 6,
+   "areas": [
+    "Medicine",
+    "Enterogastrology",
+    "Working as Medical Officer in Yenepoya Urban Health Centre, Zulekha Complex, Bunder, Manga",
+    "Heart Rate Variability",
+    "Excercise Physiology",
+    "Respiratory Physiology",
+    "Sports physiology",
+    "Sports physiology, Yoga",
+    "Cardiovascular Physiology",
+    "Obesity, Normal weight obesity",
+    "Pre clinical antidiabetic activity",
+    "Antioxidant, antiinflammatory activity of plant extract of animal study in vivo"
+   ],
+   "idAreas": []
+  },
+  {
+   "code": "BIOC",
+   "id": "bioc",
+   "name": "Biochemistry",
+   "group": "Pre-clinical",
+   "inMappingSheet": true,
+   "faculty": 11,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Professor": 4,
+    "Residents": 1,
+    "Tutors": 4
+   },
+   "priorityStated": 10,
+   "idStated": 4,
+   "collabStated": 8,
+   "areas": [
+    "Kidney Disease & mico RNAs- Nephrotic syndrome, & Chronic kidney Disease",
+    "Liver Cirhosis, Nutrition, and apolipoproteins",
+    "Saliva Biomarkers",
+    "Advanced Glycation End Products",
+    "Biochemistry of non-communicable diseases",
+    "Nutritional Biochemistry",
+    "Coronary Artery Disease",
+    "Diabetes Mellitus",
+    "Biomarkers for CKD in various body fluids",
+    "Biological applications of Phytochemicals",
+    "Regenerative medicine",
+    "Drug delivery",
+    "Water Analysis",
+    "Thyroid dysfunction"
+   ],
+   "idAreas": [
+    "Nephrology- Kidney Disease, Molecular Biology, & YRC",
+    "Molecular Biology, Cell culture",
+    "Endocrinology, OBG",
+    "Molecular biology"
+   ]
+  },
+  {
+   "code": "PATH",
+   "id": "path",
+   "name": "Pathology",
+   "group": "Para-clinical",
+   "inMappingSheet": true,
+   "faculty": 15,
+   "cadre": {
+    "Assistant Prof": 5,
+    "Associate Prof": 1,
+    "Professor": 5,
+    "Residents": 4
+   },
+   "priorityStated": 15,
+   "idStated": 7,
+   "collabStated": 4,
+   "areas": [
+    "Hematology",
+    "Cytology",
+    "Histopathology",
+    "Nephropathology",
+    "Medical Education",
+    "Pathology"
+   ],
+   "idAreas": [
+    "Hemat Onco",
+    "Blood Bank",
+    "Medicinie, Gynaec",
+    "Nephrology",
+    "Uropathology"
+   ]
+  },
+  {
+   "code": "MICR",
+   "id": "micr",
+   "name": "Microbiology",
+   "group": "Para-clinical",
+   "inMappingSheet": true,
+   "faculty": 13,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 4,
+    "Professor": 3,
+    "Residents": 2,
+    "Tutors": 3
+   },
+   "priorityStated": 12,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [
+    "Diagnostic microbiology",
+    "Antimicrobial resistance in bacteria",
+    "Antimicrobial resistance",
+    "Microbial pathogenesis",
+    "Mycology",
+    "Bacteriology",
+    "Autoimmune disease",
+    "Virology",
+    "Antimicrobial resistance mechanism, Pathogenesis",
+    "Immunology, Hepatotropic viruses",
+    "Rapid diagnosis of infectious diseases,",
+    "Newer antimicrobials",
+    "Infectious disease, Pathogeneis, Diagnosis(POCT)",
+    "Antimicrobial resistant AMR, Hospital Infection control Practices"
+   ],
+   "idAreas": []
+  },
+  {
+   "code": "PHAR",
+   "id": "phar",
+   "name": "Pharmacology",
+   "group": "Para-clinical",
+   "inMappingSheet": true,
+   "faculty": 13,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Associate Prof": 4,
+    "Professor": 3,
+    "Tutors": 4
+   },
+   "priorityStated": 11,
+   "idStated": 1,
+   "collabStated": 11,
+   "areas": [
+    "Preclinical animal study",
+    "Pharmacognosy",
+    "Clinical Pharmacology",
+    "Pharmacovigilance",
+    "Research in Ethics",
+    "Paediatric Endocrine Pharmacology",
+    "Medication safety",
+    "Neuropharmacology",
+    "Ethnopharmacology, neuropsychopharmacology, ethics in medicine, medical education, toxocol",
+    "Device validation related to health care",
+    "Psychopharmacology",
+    "Neuropsychopharmacology",
+    "Toxicology"
+   ],
+   "idAreas": [
+    "Dr. Nadira Noushida Title: Development and evaluation of tolcapone loaded lipid nanoparticle in rotenoneinduced Parkinso"
+   ]
+  },
+  {
+   "code": "FMT",
+   "id": "fmt",
+   "name": "Forensic Medicine & Toxicology",
+   "group": "Para-clinical",
+   "inMappingSheet": true,
+   "faculty": 11,
+   "cadre": {
+    "Associate Prof": 1,
+    "Professor": 3,
+    "Residents": 1,
+    "Tutors": 6
+   },
+   "priorityStated": 7,
+   "idStated": 5,
+   "collabStated": 5,
+   "areas": [
+    "Forensic Pathology",
+    "Anthropology",
+    "Toxicology",
+    "Humanitaran research",
+    "Cadaveric research and anthropology",
+    "Cadaveric Research",
+    "Relieved"
+   ],
+   "idAreas": [
+    "Clinical Forensic Medicine",
+    "sexual and gender based violence and child abuse",
+    "Forensic and Psychiatry"
+   ]
+  },
+  {
+   "code": "CMED",
+   "id": "cmed",
+   "name": "Community Medicine",
+   "group": "Para-clinical",
+   "inMappingSheet": true,
+   "faculty": 19,
+   "cadre": {
+    "Assistant Prof": 5,
+    "Associate Prof": 3,
+    "Other": 3,
+    "Professor": 5,
+    "Residents": 3
+   },
+   "priorityStated": 15,
+   "idStated": 12,
+   "collabStated": 11,
+   "areas": [
+    "Geriatric health, Palliative care",
+    "Infectious diseases (TB)",
+    "Non-communicable disease (DM, HTN, Preventive oncology)",
+    "Epidemiology and implementation research",
+    "Communicable disease( TB, HIV), Mathematical modeling",
+    "Medical education, Qualitative research, Desk research",
+    "Tuberculosis",
+    "Diet and NCD prevention",
+    "Digital health and AI",
+    "Preventive genetics",
+    "Rural health",
+    "Non communicable diseases",
+    "Body composition and nutrition",
+    "Non-communicable diseases (Obesity, Diabetes Mellitus)"
+   ],
+   "idAreas": [
+    "Palliative care",
+    "Epidemiology and implementation research",
+    "Medical education",
+    "Mental Health",
+    "Preventive genetics",
+    "NCDs, Respiratory infections, matenal and child health"
+   ]
+  },
+  {
+   "code": "GMED",
+   "id": "gmed",
+   "name": "General Medicine",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 23,
+   "cadre": {
+    "Assistant Prof": 9,
+    "Associate Prof": 4,
+    "Professor": 5,
+    "Residents": 5
+   },
+   "priorityStated": 16,
+   "idStated": 7,
+   "collabStated": 10,
+   "areas": [
+    "Diabetes, infections",
+    "Rheumatology",
+    "Diabetes",
+    "Autoimmune",
+    "Infectious",
+    "Venous thrombosis",
+    "Metabolic sydrome",
+    "Diabetes /Endocrinology",
+    "Infections",
+    "Endocrine",
+    "cardiovascular",
+    "Metabolic dysfunction",
+    "Assoicated Steatotic Liver Disease (MASLD)",
+    "Infectious Inflammatory Endocrine"
+   ],
+   "idAreas": [
+    "Orthopedics, biochemistry, Genric studies/genomics",
+    "Oncology and Genomics",
+    "Limbic encephalitis",
+    "Endocrinopathy in pregnancy",
+    "IHD",
+    "OBSTRUCTIVE AIRWAY DISEASE TUBERCULOSIS"
+   ]
+  },
+  {
+   "code": "PAED",
+   "id": "paed",
+   "name": "Paediatrics",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 17,
+   "cadre": {
+    "Assistant Prof": 7,
+    "Associate Prof": 1,
+    "Professor": 6,
+    "Residents": 3
+   },
+   "priorityStated": 8,
+   "idStated": 8,
+   "collabStated": 7,
+   "areas": [
+    "Breastfeeding KAP",
+    "Vitamin D Levels in newborns and mothers",
+    "Corelation of maternal nutritional status with anthropometry of baby at birth",
+    "Vitamin A Levels in children with Measles",
+    "Paediatric Intensive Care",
+    "Paediatric Infectious Diseases",
+    "Carotid intima thickness in type 1 diabetes mellitus admitted patients case controlled stu",
+    "Assessment of stress levels in parents or guardians of children admitted in PICU at Tertia",
+    "Paediatric Endocrinology",
+    "Genetics and Metabolism",
+    "To identify biomarkers to predict neuronal injury in babies with hyperbilirubinemia",
+    "To study Eosinophilia in children with cleft lips and palate.",
+    "Microplastic in umbilical cord",
+    "Outcome in culture positive sepsis in newborns"
+   ],
+   "idAreas": [
+    "OBG & Research PhD Fellow",
+    "OBG, Paediatrics and Community Medicine",
+    "Paediatric onco critical care",
+    "Paediatrics, Paediatric Critical Care, Endocrinology,",
+    "Psychiatry and Psychology, Endicrinology, OBG, Biochemistry, Genetics",
+    "Dr.Prashanth Modi Yenepoya Research Lab"
+   ]
+  },
+  {
+   "code": "PSYC",
+   "id": "psyc",
+   "name": "Psychiatry",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 9,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Associate Prof": 1,
+    "Other": 1,
+    "Professor": 3,
+    "Residents": 2
+   },
+   "priorityStated": 8,
+   "idStated": 8,
+   "collabStated": 8,
+   "areas": [
+    "Psychopharmacology",
+    "Adult Mental Health",
+    "Neuropsychiatry",
+    "Sports psychiatry",
+    "Mental Health",
+    "Deaddiction Psychiatry",
+    "Psychiatry Rehabilitation",
+    "Psychotic Disorders",
+    "Personality Disorder",
+    "Mood disorder",
+    "Deaddiction psychiatry"
+   ],
+   "idAreas": [
+    "Psychology",
+    "Neurology, Neuropsychiatry",
+    "Psychodermatology & Community Psychiatry",
+    "Community Psychiatry",
+    "Neuropsychiatry and Pharmacogenomics",
+    "1. Neuropsychiatry 2. Pharmacogenomics"
+   ]
+  },
+  {
+   "code": "DVL",
+   "id": "dvl",
+   "name": "Dermatology, Venereology & Leprosy",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 8,
+   "cadre": {
+    "Assistant Prof": 3,
+    "Professor": 3,
+    "Residents": 2
+   },
+   "priorityStated": 8,
+   "idStated": 3,
+   "collabStated": 4,
+   "areas": [
+    "Clinical dermatology, dermoscopy",
+    "cutaneous manifestations of systemic diseases",
+    "Dermatology",
+    "lasers and aesthetics in dermatology",
+    "Interventional dermatology and Aesthetics",
+    "Psoriasis",
+    "Acne",
+    "Clinical Mycology",
+    "Dermoscopy",
+    "Trichology",
+    "Hair Disorders",
+    "Cutaneous neoplasms",
+    "Aesthetic"
+   ],
+   "idAreas": [
+    "Psychodermatology",
+    "Mycology, Inflammatory diseases, Molecular Biology, Medical Imaging, Omics,",
+    "Genodermatosis, Hair disorders"
+   ]
+  },
+  {
+   "code": "RESP",
+   "id": "resp",
+   "name": "Respiratory Medicine",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 7,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Associate Prof": 2,
+    "Professor": 1,
+    "Residents": 2
+   },
+   "priorityStated": 7,
+   "idStated": 7,
+   "collabStated": 6,
+   "areas": [
+    "Bronchial Asthma",
+    "Lung cancer",
+    "COPD",
+    "Lung Malignancy",
+    "Tuberculosis",
+    "Obstructive airway diseases",
+    "Sleep Disorder",
+    "Lung Cancer",
+    "Pulmonary Fibrosis",
+    "Critical Care",
+    "NIV",
+    "Sleep Medicine"
+   ],
+   "idAreas": [
+    "Post Stroke Pneumonia",
+    "Nutrigenomics",
+    "lung Cancer , Pulmonary embolism , Pneumonia",
+    "Nutrigenetic in COPD",
+    "Lung Cancer , Pulmonary Fibrosis",
+    "Pharmacogenomics, YRC"
+   ]
+  },
+  {
+   "code": "EMED",
+   "id": "emed",
+   "name": "Emergency Medicine",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 14,
+   "cadre": {
+    "Assistant Prof": 2,
+    "Residents": 10,
+    "Professor": 2
+   },
+   "priorityStated": 10,
+   "idStated": 7,
+   "collabStated": 8,
+   "areas": [
+    "Emergency resuscitation ,Taxiocology,Snake bite,Cardio vascular care,Trauma",
+    "Polytrauma/golden hour",
+    "Stroke/window period/thrombolysis",
+    "Not ED Staff",
+    "Resingned",
+    "Identifying better pain management techniques for patients presenting with trauma for the ",
+    "Understanding if earlier shift out times from the ED correspond with better patient outcom",
+    "Sepsis",
+    "Head Injury/Trauma",
+    "POCUS,trauma,Toxicology",
+    "Oncological emergencies,endocrinological emergencies",
+    "Heart Failure",
+    "Disator",
+    "Ocular ultrasound in traumatic head injury"
+   ],
+   "idAreas": [
+    "Trauma care,POCUS,Cardiovascular care",
+    "Cardiac paining /snake bite/AVS",
+    "Echocardiography emergency",
+    "Spinal cord injury,oncological emergencies",
+    "Effect of nerve block in pain mangament in ED ( with Anesthesia )",
+    "Point of care ultrasound in ED"
+   ]
+  },
+  {
+   "code": "GERI",
+   "id": "geri",
+   "name": "Geriatric Medicine",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 3,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Professor": 1,
+    "Residents": 1
+   },
+   "priorityStated": 3,
+   "idStated": 3,
+   "collabStated": 3,
+   "areas": [
+    "Falls",
+    "Hypotension",
+    "Geriatric Stroke",
+    "Sarcopenia",
+    "Parkinsons",
+    "Cognitive impairement"
+   ],
+   "idAreas": [
+    "Falls",
+    "Stroke",
+    "Parkinsons"
+   ]
+  },
+  {
+   "code": "RADD",
+   "id": "radd",
+   "name": "Radio-Diagnosis",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 15,
+   "cadre": {
+    "Assistant Prof": 4,
+    "Associate Prof": 1,
+    "Professor": 4,
+    "Residents": 6
+   },
+   "priorityStated": 15,
+   "idStated": 5,
+   "collabStated": 5,
+   "areas": [
+    "MSK",
+    "MDCT",
+    "Oncology",
+    "Artificial intelligence",
+    "OBG",
+    "Breast",
+    "Uro-Oncology",
+    "Multi parametric imaging in prostate",
+    "Gynaec MRI",
+    "Respiratory system",
+    "Ultrasound",
+    "MRI",
+    "Doppler",
+    "Resigned"
+   ],
+   "idAreas": [
+    "Lung cancer Artificial intelligence",
+    "Gynec condition",
+    "musculoskeletal",
+    "Small parts ultrasound",
+    "Resigned"
+   ]
+  },
+  {
+   "code": "RONC",
+   "id": "ronc",
+   "name": "Radiation Oncology",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 5,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1,
+    "Professor": 2,
+    "Residents": 1
+   },
+   "priorityStated": 1,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Oncopathology (HPV DNA titre in carcinoma cervix)",
+    "Occupational therapy (Vaginal dilation exercises in carcinoma cervix post radiation)"
+   ],
+   "idAreas": [
+    "HPV DNA titre in carcinoma cervix"
+   ]
+  },
+  {
+   "code": "ANAE",
+   "id": "anae",
+   "name": "Anaesthesiology",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": true,
+   "faculty": 24,
+   "cadre": {
+    "Assistant Prof": 7,
+    "Associate Prof": 3,
+    "Professor": 6,
+    "Residents": 8
+   },
+   "priorityStated": 10,
+   "idStated": 5,
+   "collabStated": 4,
+   "areas": [
+    "Segmental Spinal Anaesthesia",
+    "Abdominal Plane Blocks",
+    "Quadratus Lumborum Block",
+    "Erector Spinae Plane block",
+    "Labour analgesia",
+    "Perineural catheters in regional anaesthesia",
+    "Cardiac Anaesthesiology",
+    "Pediatric Anaesthesiology",
+    "On arrival blocks - early analgesia",
+    "Resuscitation and Survival to discharge rates",
+    "Ultrasound guided peripheral nerve block",
+    "Difficult Airway",
+    "Patient Safety",
+    "Airway Adjuvants"
+   ],
+   "idAreas": [
+    "Carbon foot print analysis of Operating Theatres",
+    "Post operative pain management protocols",
+    "To develop tools to reduce medication error",
+    "drug effects and genomics ( YRC)"
+   ]
+  },
+  {
+   "code": "PMR",
+   "id": "pmr",
+   "name": "Physical Medicine & Rehabilitation",
+   "group": "Clinical — medical & allied",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "GSUR",
+   "id": "gsur",
+   "name": "General Surgery",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": true,
+   "faculty": 24,
+   "cadre": {
+    "Assistant Prof": 10,
+    "Associate Prof": 2,
+    "Professor": 5,
+    "Residents": 7
+   },
+   "priorityStated": 20,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Pancreas",
+    "Thyroid",
+    "Hepatobiliary",
+    "Hernia",
+    "Thyroid disorders",
+    "Pancreatic Diseases",
+    "CA Breast",
+    "Gall Bladder Surgery",
+    "Laparoscopic Hernia Surgery",
+    "Laser Proctology",
+    "Pancreatico Billiary & Laparoscopic Hernia",
+    "Hepato Biliary & Pancreatic Diseases",
+    "Gall Stones, Endoscopy, Laparoscopic & Robotic Surgeries",
+    "Diabetic Foot"
+   ],
+   "idAreas": [
+    "Nutrition in CKD patients"
+   ]
+  },
+  {
+   "code": "ORTH",
+   "id": "orth",
+   "name": "Orthopaedics",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": true,
+   "faculty": 19,
+   "cadre": {
+    "Assistant Prof": 5,
+    "Associate Prof": 3,
+    "Professor": 6,
+    "Residents": 5
+   },
+   "priorityStated": 5,
+   "idStated": 4,
+   "collabStated": 3,
+   "areas": [
+    "Arthroplasty",
+    "Tumour",
+    "Regenerative Medicine",
+    "DMRD",
+    "Orthopaedics -Spinal infections, Spinal tumours, Degenerative disc",
+    "quantification of PRP and BMAC"
+   ],
+   "idAreas": [
+    "Orthopaedics-Oncology",
+    "Orthopaedic-Yenepoya reasearch centre",
+    "-Quallity in Health care, Medical Education, Spinal tumours",
+    "Yenepoya research centre"
+   ]
+  },
+  {
+   "code": "ENT",
+   "id": "ent",
+   "name": "ENT (Otorhinolaryngology)",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": true,
+   "faculty": 11,
+   "cadre": {
+    "Associate Prof": 2,
+    "Professor": 5,
+    "Residents": 4
+   },
+   "priorityStated": 9,
+   "idStated": 1,
+   "collabStated": 8,
+   "areas": [
+    "Otology and Neurotology",
+    "General ENT and Head an Neck Surgery",
+    "Head and Neck",
+    "Otology",
+    "PNS",
+    "Oropharynx",
+    "Nose and PNS",
+    "Neurotology- Vestibular Medicine",
+    "Rhinology, General ENT, Medical Education"
+   ],
+   "idAreas": [
+    "Music Therapy, Neurosciences, Vestibular Neuroscience"
+   ]
+  },
+  {
+   "code": "OPHT",
+   "id": "opht",
+   "name": "Ophthalmology",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": true,
+   "faculty": 12,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Professor": 8,
+    "Residents": 3
+   },
+   "priorityStated": 12,
+   "idStated": 12,
+   "collabStated": 10,
+   "areas": [
+    "CORNEA",
+    "AI",
+    "Retina",
+    "Innovation",
+    "Diabetic retinopathy",
+    "Omics in Uveitis",
+    "Health professional and medical education",
+    "Simulation and ethics",
+    "Cornea",
+    "Cataract",
+    "Glaucoma",
+    "Oculoplasty",
+    "Oculomics- retinal imaging and AI",
+    "Medical education in Ophthalmology"
+   ],
+   "idAreas": [
+    "Geriatrics/ Carbon emission",
+    "Paediatric",
+    "YRC",
+    "Simulation in Ophthalmology",
+    "YRC - metabolomics lens , genomics cornea",
+    "Congenital disorders of the eye and systemic association"
+   ]
+  },
+  {
+   "code": "OBG",
+   "id": "obg",
+   "name": "Obstetrics & Gynaecology",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": true,
+   "faculty": 17,
+   "cadre": {
+    "Assistant Prof": 6,
+    "Associate Prof": 3,
+    "Professor": 4,
+    "Residents": 4
+   },
+   "priorityStated": 11,
+   "idStated": 7,
+   "collabStated": 9,
+   "areas": [
+    "Prediction of birth asphyxia using artificial intelligence tool",
+    "Prediction score for shoulder dystocia",
+    "Laparoscopy",
+    "Labour Analgesia",
+    "Relationship between serum estrogen and retrieved oocyte number in self IVF cycle",
+    "semen analysis and outcome of fertility",
+    "Stress urinary incontinence innovative management",
+    "Sudden postpartum maternal colapse",
+    "Review and response gaps in still births",
+    "role of epigenetics in pcos",
+    "Pattern of AUB in Tertiary care centre",
+    "Anemia",
+    "pregnancy outcomes in women with malignancy",
+    "fertilty preservation and pregnancy after cancer treatment"
+   ],
+   "idAreas": [
+    "Intrapartum care, antenatal risk assessment",
+    "Radiology",
+    "KAP of fertility and related issues in the community",
+    "Metabolomics and Gut Microbiome studies in GDM",
+    "paediatric",
+    "Endocrine Disorders"
+   ]
+  },
+  {
+   "code": "DENT",
+   "id": "dent",
+   "name": "Dentistry",
+   "group": "Clinical — surgical & allied",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "CARD",
+   "id": "card",
+   "name": "Cardiology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Associate Prof": 1,
+    "Professor": 1
+   },
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "NEUR",
+   "id": "neur",
+   "name": "Neurology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 5,
+   "cadre": {
+    "Associate Prof": 2,
+    "Assistant Prof": 2,
+    "Residents": 1
+   },
+   "priorityStated": 2,
+   "idStated": 2,
+   "collabStated": 2,
+   "areas": [
+    "Stroke",
+    "Autoimmune Neurological Dissorder",
+    "Movement Disorders"
+   ],
+   "idAreas": [
+    "Metabolomics, Neuro rehablitation Physiotherapy",
+    "Psychiatry, Radiology,Rheumotology, General Medicine, Physiotherapy, Community Medicine"
+   ]
+  },
+  {
+   "code": "NEPH",
+   "id": "neph",
+   "name": "Nephrology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 3,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1,
+    "Professor": 1
+   },
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "MONC",
+   "id": "monc",
+   "name": "Medical Oncology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 6,
+   "cadre": {
+    "Assistant Prof": 5,
+    "Professor": 1
+   },
+   "priorityStated": 6,
+   "idStated": 3,
+   "collabStated": 2,
+   "areas": [
+    "Lung",
+    "Breast",
+    "Head and neck",
+    "Rectum",
+    "Supportive care in oncology",
+    "Pediatric Lymphoma, HICC, Infection disease",
+    "Resigned",
+    "Haematology",
+    "BM Transplant"
+   ],
+   "idAreas": [
+    "Ayush for Bone pain in",
+    "Radiation Onco/ Surgical onco",
+    "YRC"
+   ]
+  },
+  {
+   "code": "CCM",
+   "id": "ccm",
+   "name": "Critical Care Medicine",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 1,
+   "cadre": {
+    "Assistant Prof": 1
+   },
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "ENDO",
+   "id": "endo",
+   "name": "Endocrinology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "MGAS",
+   "id": "mgas",
+   "name": "Medical Gastroenterology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "NUCM",
+   "id": "nucm",
+   "name": "Nuclear Medicine",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 1,
+   "cadre": {
+    "Assistant Prof": 1
+   },
+   "priorityStated": 1,
+   "idStated": 0,
+   "collabStated": 1,
+   "areas": [
+    "Thyroid Cancer",
+    "Prostate Cancer"
+   ],
+   "idAreas": []
+  },
+  {
+   "code": "OPAT",
+   "id": "opat",
+   "name": "Onco-Pathology",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 4,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1,
+    "Professor": 1,
+    "Residents": 1
+   },
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "IHBT",
+   "id": "ihbt",
+   "name": "Immunohaematology & Blood Transfusion",
+   "group": "Super-speciality — medical",
+   "inMappingSheet": true,
+   "faculty": 1,
+   "cadre": {
+    "Assistant Prof": 1
+   },
+   "priorityStated": 1,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Therapeutic apheresis & Cellular Therapies",
+    "Advanced Immunohematology ( Molecular)"
+   ],
+   "idAreas": [
+    "Clinical indications and outcomes of Therapeutic Plasma Exchange (TPE) in neurological disorders"
+   ]
+  },
+  {
+   "code": "SONC",
+   "id": "sonc",
+   "name": "Surgical Oncology",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 5,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1,
+    "Professor": 3
+   },
+   "priorityStated": 5,
+   "idStated": 4,
+   "collabStated": 5,
+   "areas": [
+    "Ca Breast",
+    "Head & Neck Cancer",
+    "Ca Oral Cavity",
+    "Ca Stomach",
+    "Oral Cancer",
+    "Community Oncology",
+    "Colon",
+    "Oral Cancer / Gynecological Cancer"
+   ],
+   "idAreas": [
+    "Infection disease",
+    "Oncopath",
+    "oncopath"
+   ]
+  },
+  {
+   "code": "URO",
+   "id": "uro",
+   "name": "Urology",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 4,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Professor": 3
+   },
+   "priorityStated": 4,
+   "idStated": 4,
+   "collabStated": 4,
+   "areas": [
+    "URO-ONCOLOGY",
+    "RECONSTRUCTIVE UROLOGY",
+    "ENDOUROLOGY"
+   ],
+   "idAreas": [
+    "URO- GYNECOLOGY",
+    "URO-NEPHROLOGY, PEDIATRIC UROLOGY",
+    "URO-NEPHROLOGY",
+    "URO-ONCOLOGY"
+   ]
+  },
+  {
+   "code": "CTVS",
+   "id": "ctvs",
+   "name": "Cardiothoracic & Vascular Surgery",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Other": 1
+   },
+   "priorityStated": 2,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [
+    "CABG with endarterectomy",
+    "Mitral Valve repair",
+    "Effect of Sacubitril–Valsartan on Diastolic Strain Rates in Heart Failure with Reduced Eje",
+    "Effect of prolonged duration of surgery and associated risk factors as surgical site infec"
+   ],
+   "idAreas": []
+  },
+  {
+   "code": "NSUR",
+   "id": "nsur",
+   "name": "Neurosurgery",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1
+   },
+   "priorityStated": 2,
+   "idStated": 2,
+   "collabStated": 1,
+   "areas": [
+    "Spine: Paraspinal muscle quality as a predictor of Clinical and functional outcomes after ",
+    "Brain: Early predictors of radiologica progression and delayed intervention on conservativ",
+    "Cost effective mould cranioplasty with 3D printed implants from Yenepoya Incubation Centre",
+    "MInimally Invasive Spine Surgery"
+   ],
+   "idAreas": [
+    "Factors affecting systemic therapy after resection of brain metastases.",
+    "Paediatric Brain tumor -one Experience in YMC"
+   ]
+  },
+  {
+   "code": "PLAS",
+   "id": "plas",
+   "name": "Plastic & Reconstructive Surgery",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 3,
+   "cadre": {
+    "Associate Prof": 2,
+    "Professor": 1
+   },
+   "priorityStated": 3,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Exosomes for facial rejuvenation",
+    "An observational study of patient related outcome of liposuction and abdominoplasty assess",
+    "Pediatric Brachial Plexus Injuries",
+    "VASER for lymphedema",
+    "ICG for flap monitoring",
+    "VASER for body contouring"
+   ],
+   "idAreas": [
+    "1. Microscopic hypospadias repair with paediatric surgery"
+   ]
+  },
+  {
+   "code": "SGAS",
+   "id": "sgas",
+   "name": "Surgical Gastroenterology",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Assistant Prof": 2
+   },
+   "priorityStated": 1,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Association of GERD and gatroparesis in symptomatic reflux disease",
+    "Surgical management of laryngopharyngeal reflux"
+   ],
+   "idAreas": [
+    "1. Fatty liver disease in patients undergoing pancreatic surgery 2. Association of Insulin and proinsulin levels in MASH"
+   ]
+  },
+  {
+   "code": "PSUR",
+   "id": "psur",
+   "name": "Paediatric Surgery",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Professor": 2
+   },
+   "priorityStated": 2,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Paediatric Laparoscopy",
+    "Hypospadias",
+    "Paediatric intussuseption",
+    "Biliary Atresia"
+   ],
+   "idAreas": [
+    "1.Proteomics as a predictor of risk and recurrence in pediatric intussusception. 2. Hepatico duodenostomy vs hepatico je"
+   ]
+  },
+  {
+   "code": "VASC",
+   "id": "vasc",
+   "name": "Vascular Surgery",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 2,
+   "cadre": {
+    "Assistant Prof": 1,
+    "Associate Prof": 1
+   },
+   "priorityStated": 1,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [
+    "Use of IVUS in chronic venous insufficiency and lowerlimb DVT",
+    "Comparision of thrombus aspiration using Penumbra v/s angioplasty + stenting in Acute on C"
+   ],
+   "idAreas": []
+  },
+  {
+   "code": "GONC",
+   "id": "gonc",
+   "name": "Gynaecological Oncology",
+   "group": "Super-speciality — surgical",
+   "inMappingSheet": true,
+   "faculty": 1,
+   "cadre": {
+    "Professor": 1
+   },
+   "priorityStated": 1,
+   "idStated": 1,
+   "collabStated": 1,
+   "areas": [
+    "Endometrial Cancer",
+    "Cervical Cancer"
+   ],
+   "idAreas": [
+    "Preventive oncology, Community Medicine"
+   ]
+  },
+  {
+   "code": "ASLP",
+   "id": "aslp",
+   "name": "Audiology & Speech-Language Pathology",
+   "group": "Allied health & support",
+   "inMappingSheet": true,
+   "faculty": 10,
+   "cadre": {
+    "Professor": 2,
+    "Associate Prof": 4,
+    "Assistant Prof": 4
+   },
+   "priorityStated": 8,
+   "idStated": 5,
+   "collabStated": 7,
+   "areas": [
+    "speech, language, swallowing development and disorders. cognitive communication",
+    "Audiological assessment and intervention",
+    "Dysphagia (swallowing disorders), covering assessment and rehabilitation in stroke and neu",
+    "Voice disorders and voice care, covering assessment, professional voice users and outcome ",
+    "Auditory neuroscience, psychoacoustics, electrophysiology, speech perception.",
+    "Vestibular disorders,speech, language and communication disorders",
+    "Dysphagia Assessment and Rehabilitation, Pediatric dysphgaia, Voice Rehabilitation, Speech",
+    "Child langauge disordersCognitive Communication disorders, Neurology and Stroke Rehabiliat",
+    "Diagnostic Audiology & Psychophysics",
+    "Speech Perception, Vestibular Disorders",
+    "Diagnostic Audiology, electroph",
+    "Child and adult language disorders; post stroke speech and language disorders; degenerativ",
+    "Spatial Hearing, auditory disorders, psychoacoustics and speech perception.",
+    "Neurophysiology of hearing, cochlear implant signal processing."
+   ],
+   "idAreas": [
+    "developmental communication disorders, speech and swallowing, healthy ageing awareness, assessment and intervention",
+    "Multidisciplinary rehabilitation of swallowing and nutrition after stroke (function-based outcomes), plus AI and 3D digi",
+    "Auditory Neuroscience",
+    "Oncology (Head and Neck Cancer)Pediatrics (Assessment and Rehabiliation of Speech and Swallowing)",
+    "Auditory neuroscience and hearing technology"
+   ]
+  },
+  {
+   "code": "HADM",
+   "id": "hadm",
+   "name": "Hospital Administration",
+   "group": "Allied health & support",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  },
+  {
+   "code": "BSTA",
+   "id": "bsta",
+   "name": "Biostatistics",
+   "group": "Allied health & support",
+   "inMappingSheet": false,
+   "faculty": 0,
+   "cadre": {},
+   "priorityStated": 0,
+   "idStated": 0,
+   "collabStated": 0,
+   "areas": [],
+   "idAreas": []
+  }
+ ]
+}

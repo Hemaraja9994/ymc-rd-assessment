@@ -11,7 +11,12 @@
  * The ONLY things you need to change are the two access codes below.
  *  - ENTRY_CODE: share with HODs and all R&D team members (can view + save entries/visits).
  *  - ADMIN_CODE: keep for Chairperson/Convener/you (can also change weights, teams, support rules, delete).
+ *
+ * v2: uploaded forms (Word / PDF / photos) are saved in Google Drive, in a folder
+ *     "<EVIDENCE_FOLDER>/<Department>" next to this spreadsheet. The first upload asks
+ *     Google for Drive permission — re-authorise once when prompted.
  */
+const EVIDENCE_FOLDER = 'YMC RD Assessment — Evidence';
 const ENTRY_CODE = 'ymc-rdc-2027';     // <-- change this
 const ADMIN_CODE = 'ymc-admin-2027';   // <-- change this
 
@@ -49,6 +54,17 @@ function doPost(e) {
         b.data.updatedAt = now;
         upsert_('Visits', b.data.id, b.flat || {}, b.data);
         break;
+      case 'uploadFile': {
+        const d = b.data;
+        const folder = deptFolder_(d.dept || d.deptId);
+        const blob = Utilities.newBlob(Utilities.base64Decode(d.b64), d.mime || 'application/octet-stream',
+          (d.source || '') + '_' + now.slice(0, 10) + '_' + d.name);
+        const file = folder.createFile(blob);
+        file.setDescription('Uploaded via R&D portal · ' + d.dept + ' · ' + d.source);
+        sheet_('Uploads');
+        upsert_('Uploads', file.getId(), { department: d.dept, source: d.source, name: d.name, url: file.getUrl(), uploadedAt: now }, { id: file.getId(), url: file.getUrl(), updatedAt: now });
+        return out_({ ok: true, url: file.getUrl(), savedAt: now });
+      }
       case 'deleteEntry':
         if (role !== 'admin') return out_({ ok: false, error: 'Admin code required to delete' });
         remove_('Entries', b.id);
@@ -146,7 +162,20 @@ function writeConfig_(cfg) {
   sh.getRange(2, 1, 1, 2).setValues([[JSON.stringify(cfg), new Date().toISOString()]]);
 }
 
+function deptFolder_(name) {
+  const ssFile = DriveApp.getFileById(SpreadsheetApp.getActiveSpreadsheet().getId());
+  const parents = ssFile.getParents();
+  const base = parents.hasNext() ? parents.next() : DriveApp.getRootFolder();
+  const root = child_(base, EVIDENCE_FOLDER);
+  return child_(root, String(name));
+}
+function child_(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+
 /** Optional: run once from the editor (Run ▶ setup) to create the three tabs up front. */
 function setup() {
-  ['Entries', 'Visits', 'Config'].forEach(sheet_);
+  ['Entries', 'Visits', 'Config', 'Uploads'].forEach(sheet_);
+  DriveApp.getRootFolder(); // triggers the Drive permission prompt now
 }

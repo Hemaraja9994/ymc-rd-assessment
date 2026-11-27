@@ -1,0 +1,2734 @@
+{
+ "version": "2.0",
+ "years": [
+  2024,
+  2025,
+  2026
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "title": "Faculty and research-capacity snapshot",
+   "kind": "num",
+   "note": "As on the date of entry / visit."
+  },
+  {
+   "id": "B",
+   "title": "Research projects",
+   "kind": "year",
+   "note": "Number of projects, by calendar year."
+  },
+  {
+   "id": "C",
+   "title": "Grants and research funding",
+   "kind": "year",
+   "note": "Amounts in ₹ lakh (1 lakh = 100,000) received in that year."
+  },
+  {
+   "id": "D",
+   "title": "Publications and quality",
+   "kind": "year",
+   "note": "Count each paper once, in its year of publication."
+  },
+  {
+   "id": "E",
+   "title": "Bibliometric impact",
+   "kind": "num",
+   "note": "From Scopus / SciVal / Web of Science on the date of entry. Leave blank if not available."
+  },
+  {
+   "id": "F",
+   "title": "Collaboration",
+   "kind": "year",
+   "note": "Papers or projects with partners outside the department."
+  },
+  {
+   "id": "G",
+   "title": "IPR, innovation and translation",
+   "kind": "year",
+   "note": ""
+  },
+  {
+   "id": "H",
+   "title": "PhD, training, dissemination and recognition",
+   "kind": "year",
+   "note": ""
+  },
+  {
+   "id": "I",
+   "title": "Clinical research, student research and societal impact",
+   "kind": "year",
+   "note": ""
+  },
+  {
+   "id": "J",
+   "title": "Research governance and integrity checklist",
+   "kind": "chk",
+   "note": "Y = in place with evidence · P = partly · N = not in place · NA = not applicable"
+  },
+  {
+   "id": "K",
+   "title": "Qualitative rating",
+   "kind": "rate",
+   "note": "1 Inadequate · 2 Emerging · 3 Adequate · 4 Good · 5 Exemplary"
+  },
+  {
+   "id": "L",
+   "title": "SWOT, thrust areas and plan",
+   "kind": "text",
+   "note": "One point per line."
+  },
+  {
+   "id": "M",
+   "title": "Institutional support needed",
+   "kind": "tick",
+   "note": "Tick (✓) every support the department needs."
+  },
+  {
+   "id": "N",
+   "title": "Evidence verification (visiting team only)",
+   "kind": "verify",
+   "note": "Y = verified against documents · P = partly · N = not verified"
+  }
+ ],
+ "fields": [
+  {
+   "sec": "A",
+   "code": "A01",
+   "key": "fac",
+   "label": "Teaching faculty in position (incl. Senior Residents)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A02",
+   "key": "facIndexed",
+   "label": "Faculty with ≥1 Scopus/WoS-indexed paper (2024–26)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A03",
+   "key": "facAreas",
+   "label": "Faculty who have identified priority research areas",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A04",
+   "key": "facProfiles",
+   "label": "Faculty with updated ORCID / Scopus / IRINS profiles",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A05",
+   "key": "earlyCareer",
+   "label": "Early-career faculty (Assistant Prof. / Senior Resident)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A06",
+   "key": "earlyActive",
+   "label": "…of whom have ≥1 indexed paper or project (2024–26)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A07",
+   "key": "phdGuides",
+   "label": "Recognised PhD guides",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A08",
+   "key": "guidesWithScholars",
+   "label": "Guides with registered PhD scholars",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A09",
+   "key": "phdScholars",
+   "label": "PhD scholars currently registered",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A10",
+   "key": "pgStudents",
+   "label": "PG students enrolled (MD/MS/DM/MCh/MSc)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A11",
+   "key": "protectedHrs",
+   "label": "Average protected research time (hours / faculty / week)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A12",
+   "key": "labs",
+   "label": "Dedicated research labs / research space (number)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "A",
+   "code": "A13",
+   "key": "equipment",
+   "label": "Major research equipment ≥ ₹5 lakh available (number)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "B",
+   "code": "B01",
+   "key": "projIntOng",
+   "label": "Intramural / seed projects — ongoing",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B02",
+   "key": "projIntComp",
+   "label": "Intramural / seed projects — completed",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B03",
+   "key": "projExtOng",
+   "label": "Extramural projects — ongoing (ICMR, DST, DBT, ANRF etc.)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B04",
+   "key": "projExtComp",
+   "label": "Extramural projects — completed",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B05",
+   "key": "projIntl",
+   "label": "International collaborative projects",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B06",
+   "key": "projIndustry",
+   "label": "Industry-sponsored projects (excluding drug trials)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "B",
+   "code": "B07",
+   "key": "projSub",
+   "label": "Projects submitted, decision awaited",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C01",
+   "key": "grantInt",
+   "label": "Intramural / seed grant received",
+   "unit": "₹ lakh",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C02",
+   "key": "grantExt",
+   "label": "Extramural grant received — national agencies",
+   "unit": "₹ lakh",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C03",
+   "key": "grantIntl",
+   "label": "International grant received",
+   "unit": "₹ lakh",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C04",
+   "key": "grantIndustry",
+   "label": "Industry / CSR research funding received",
+   "unit": "₹ lakh",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C05",
+   "key": "grantApplied",
+   "label": "Grant applications submitted",
+   "unit": "number",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "C",
+   "code": "C06",
+   "key": "grantAwarded",
+   "label": "Grant applications awarded",
+   "unit": "number",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D01",
+   "key": "pubIndexed",
+   "label": "Papers in Scopus / WoS-indexed journals",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D02",
+   "key": "pubQ1",
+   "label": "…of which in Q1 journals (SJR / JCR)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D03",
+   "key": "pubQ2",
+   "label": "…of which in Q2 journals",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D04",
+   "key": "pubYdu",
+   "label": "…of which carry the correct Yenepoya affiliation",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D05",
+   "key": "pubLead",
+   "label": "…of which a department member is first or corresponding author",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D06",
+   "key": "pubOA",
+   "label": "…of which are open access",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D07",
+   "key": "pubOther",
+   "label": "Other peer-reviewed papers (non-indexed)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D08",
+   "key": "book",
+   "label": "Books authored / edited",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D09",
+   "key": "chapter",
+   "label": "Book chapters",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "D",
+   "code": "D10",
+   "key": "pubRetract",
+   "label": "Retractions / expressions of concern (integrity flag)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "E",
+   "code": "E01",
+   "key": "citations",
+   "label": "Total citations to the department's 2024–26 papers",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "E",
+   "code": "E02",
+   "key": "hDept",
+   "label": "Department h-index (combined, Scopus)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "E",
+   "code": "E03",
+   "key": "hMedian",
+   "label": "Median faculty h-index (Scopus)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "E",
+   "code": "E04",
+   "key": "fwci",
+   "label": "Field-Weighted Citation Impact, 2024–26 (SciVal)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "E",
+   "code": "E05",
+   "key": "top10",
+   "label": "Papers in the top 10% most-cited worldwide (SciVal)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "num"
+  },
+  {
+   "sec": "F",
+   "code": "F01",
+   "key": "pubIntl",
+   "label": "Indexed papers with international co-authors",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "F",
+   "code": "F02",
+   "key": "pubIndustry",
+   "label": "Indexed papers with industry co-authors",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "F",
+   "code": "F03",
+   "key": "pubInterdept",
+   "label": "Indexed papers with other YDU departments / colleges",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "F",
+   "code": "F04",
+   "key": "mou",
+   "label": "Active MoUs / formal collaborations (new in year)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G01",
+   "key": "patFiled",
+   "label": "Patents filed / published",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G02",
+   "key": "patGranted",
+   "label": "Patents granted",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G03",
+   "key": "patLicensed",
+   "label": "Patents / technologies licensed or commercialised",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G04",
+   "key": "copyright",
+   "label": "Copyrights / software / design registrations",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G05",
+   "key": "innov",
+   "label": "Prototypes / devices / start-ups incubated",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G06",
+   "key": "guideline",
+   "label": "Contributions to clinical guidelines / policy documents",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "G",
+   "code": "G07",
+   "key": "products",
+   "label": "Tools, apps or protocols adopted in clinical practice",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H01",
+   "key": "phdEnrolled",
+   "label": "New PhD scholars enrolled",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H02",
+   "key": "phdAwarded",
+   "label": "PhDs awarded under department guides",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H03",
+   "key": "presFac",
+   "label": "Conference presentations — faculty (national)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H04",
+   "key": "presIntl",
+   "label": "Conference presentations — faculty (international)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H05",
+   "key": "presStu",
+   "label": "Conference presentations — PG / UG students",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H06",
+   "key": "confCond",
+   "label": "Conferences / CMEs conducted by the department",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H07",
+   "key": "workshop",
+   "label": "Research-methodology workshops / trainings conducted",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H08",
+   "key": "trainAttend",
+   "label": "Research trainings attended by faculty",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H09",
+   "key": "invited",
+   "label": "Invited talks / resource-person roles",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H10",
+   "key": "awards",
+   "label": "Awards and recognitions (faculty and students)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H11",
+   "key": "editorial",
+   "label": "Editorial-board / peer-reviewer roles",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "H",
+   "code": "H12",
+   "key": "fellowship",
+   "label": "Research fellowships received (national / international)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I01",
+   "key": "ctri",
+   "label": "Clinical trials (CTRI-registered)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I02",
+   "key": "consult",
+   "label": "Consultancy projects",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I03",
+   "key": "consultAmt",
+   "label": "Consultancy revenue",
+   "unit": "₹ lakh",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I04",
+   "key": "sts",
+   "label": "ICMR-STS / UG student research projects",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I05",
+   "key": "pgPub",
+   "label": "PG dissertations published as papers",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I06",
+   "key": "ugPub",
+   "label": "Papers with UG student authors",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I07",
+   "key": "outreach",
+   "label": "Research-based community / outreach programmes",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I08",
+   "key": "sdgProj",
+   "label": "Projects explicitly mapped to UN SDGs",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I09",
+   "key": "dataset",
+   "label": "Datasets / registries / biobanks created or maintained",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "I",
+   "code": "I10",
+   "key": "media",
+   "label": "Public engagement / media coverage of research",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "year"
+  },
+  {
+   "sec": "J",
+   "code": "J01",
+   "key": "chk1",
+   "label": "Long-term and short-term research goals documented",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J02",
+   "key": "chk2",
+   "label": "Department research thrust areas defined",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J03",
+   "key": "chk3",
+   "label": "Departmental research coordinator / committee in place",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J04",
+   "key": "chk4",
+   "label": "Master list of projects (completed, ongoing, submitted) maintained",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J05",
+   "key": "chk5",
+   "label": "Register of publications, patents and copyrights maintained",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J06",
+   "key": "chk6",
+   "label": "Log of conference presentations (faculty, PG, UG) maintained",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J07",
+   "key": "chk7",
+   "label": "Collaborations mapped, with their outcomes",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J08",
+   "key": "chk8",
+   "label": "Research training needs of faculty assessed",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J09",
+   "key": "chk9",
+   "label": "Department research page on the website updated",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J10",
+   "key": "chk10",
+   "label": "Evidence files for 2024–26 available (sanction letters, DOIs, certificates)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J11",
+   "key": "chk11",
+   "label": "Faculty aware of YDU research incentive and APC provisions",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J12",
+   "key": "chk12",
+   "label": "Ethics approvals tracked for all projects",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J13",
+   "key": "chk13",
+   "label": "Plagiarism check (e.g., URKUND/Turnitin) used before submission",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J14",
+   "key": "chk14",
+   "label": "Research data stored and backed up as per a data-management plan",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J15",
+   "key": "chk15",
+   "label": "Mentoring of early-career faculty for research in place",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "J",
+   "code": "J16",
+   "key": "chk16",
+   "label": "Research targets / benchmarks set for 2026–27",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "chk"
+  },
+  {
+   "sec": "K",
+   "code": "K01",
+   "key": "rate1",
+   "label": "Quality of research output and publication standards",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K02",
+   "key": "rate2",
+   "label": "Funding capacity and grant-seeking",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K03",
+   "key": "rate3",
+   "label": "Infrastructure, equipment and data resources",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K04",
+   "key": "rate4",
+   "label": "Collaboration and interdisciplinary engagement",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K05",
+   "key": "rate5",
+   "label": "Student (UG/PG) research culture",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K06",
+   "key": "rate6",
+   "label": "Documentation and evidence readiness",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K07",
+   "key": "rate7",
+   "label": "Innovation, IPR and translational potential",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "K",
+   "code": "K08",
+   "key": "rate8",
+   "label": "Societal and clinical impact of research",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "rate"
+  },
+  {
+   "sec": "L",
+   "code": "L01",
+   "key": "strengths",
+   "label": "Strengths",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L02",
+   "key": "weaknesses",
+   "label": "Weaknesses",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L03",
+   "key": "opportunities",
+   "label": "Opportunities",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L04",
+   "key": "threats",
+   "label": "Threats / constraints",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L05",
+   "key": "thrust",
+   "label": "Proposed thrust areas (1–3)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L06",
+   "key": "sdgs",
+   "label": "UN SDGs addressed (numbers, e.g. 3, 4, 10)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L07",
+   "key": "rec",
+   "label": "Recommendations and action points, with timeline",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "L",
+   "code": "L08",
+   "key": "supNotes",
+   "label": "Specific support requests / remarks",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  },
+  {
+   "sec": "M",
+   "code": "M01",
+   "key": "sup_M01",
+   "label": "Seed / intramural grant",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YRC / YDU R&D office",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M02",
+   "key": "sup_M02",
+   "label": "APC (article processing charge) support",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YDU R&D office",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M03",
+   "key": "sup_M03",
+   "label": "Publication and research incentives — awareness / claims",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YDU R&D office",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M04",
+   "key": "sup_M04",
+   "label": "Biostatistics and data-analysis support",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Statistics unit",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M05",
+   "key": "sup_M05",
+   "label": "Ethics submission guidance",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Research Ethics Forum / YEC",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M06",
+   "key": "sup_M06",
+   "label": "Grant-writing workshop (ICMR / DST / DBT / ANRF)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YRC",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M07",
+   "key": "sup_M07",
+   "label": "Research methodology training",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YRC / PG-PhD Research Vertical",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M08",
+   "key": "sup_M08",
+   "label": "Patent, copyright and IPR filing",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Innovation & IPR Forum / Technology Incubator",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M09",
+   "key": "sup_M09",
+   "label": "Laboratory, equipment or core-facility access",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YRC",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M10",
+   "key": "sup_M10",
+   "label": "Interdisciplinary collaboration match-making",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Interdisciplinary Faculty Research Forum",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M11",
+   "key": "sup_M11",
+   "label": "PhD guide recognition and scholar intake",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "PG/PhD Research Vertical",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M12",
+   "key": "sup_M12",
+   "label": "Clinical-trial set-up and CTRI registration",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Clinical Trial Forum",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M13",
+   "key": "sup_M13",
+   "label": "Student research (ICMR-STS, UG projects)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Student Research Forum / Genesis club",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M14",
+   "key": "sup_M14",
+   "label": "Library, databases and bibliometric tools (Scopus/SciVal)",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Central Library",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M15",
+   "key": "sup_M15",
+   "label": "Manuscript writing and language editing",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YRC",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M16",
+   "key": "sup_M16",
+   "label": "Protected research time / workload policy",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "Office of the Principal/Dean",
+   "kind": "tick"
+  },
+  {
+   "sec": "M",
+   "code": "M17",
+   "key": "sup_M17",
+   "label": "International collaboration and funding links",
+   "unit": "",
+   "forms": [
+    "HOD",
+    "TEAM"
+   ],
+   "help": "YDU International Relations",
+   "kind": "tick"
+  },
+  {
+   "sec": "N",
+   "code": "N01",
+   "key": "verA",
+   "label": "Section A: Faculty and research-capacity snapshot",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N02",
+   "key": "verB",
+   "label": "Section B: Research projects",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N03",
+   "key": "verC",
+   "label": "Section C: Grants and research funding",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N04",
+   "key": "verD",
+   "label": "Section D: Publications and quality",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N05",
+   "key": "verE",
+   "label": "Section E: Bibliometric impact",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N06",
+   "key": "verF",
+   "label": "Section F: Collaboration",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N07",
+   "key": "verG",
+   "label": "Section G: IPR, innovation and translation",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N08",
+   "key": "verH",
+   "label": "Section H: PhD, training, dissemination and recognition",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N09",
+   "key": "verI",
+   "label": "Section I: Clinical research, student research and societal impact",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "verify"
+  },
+  {
+   "sec": "N",
+   "code": "N10",
+   "key": "verRemarks",
+   "label": "Panel remarks on evidence",
+   "unit": "",
+   "forms": [
+    "TEAM"
+   ],
+   "help": "",
+   "kind": "text"
+  }
+ ],
+ "domains": [
+  {
+   "k": "pub",
+   "l": "Publication volume & quality",
+   "w": 15
+  },
+  {
+   "k": "impact",
+   "l": "Research impact (bibliometrics)",
+   "w": 10
+  },
+  {
+   "k": "fund",
+   "l": "Grants & funding",
+   "w": 15
+  },
+  {
+   "k": "proj",
+   "l": "Projects & clinical research",
+   "w": 10
+  },
+  {
+   "k": "ipr",
+   "l": "IPR, innovation & translation",
+   "w": 10
+  },
+  {
+   "k": "collab",
+   "l": "Collaboration",
+   "w": 10
+  },
+  {
+   "k": "phd",
+   "l": "PhD & research capacity",
+   "w": 10
+  },
+  {
+   "k": "diss",
+   "l": "Dissemination, recognition & student research",
+   "w": 5
+  },
+  {
+   "k": "soc",
+   "l": "Societal impact",
+   "w": 5
+  },
+  {
+   "k": "eng",
+   "l": "Faculty research engagement",
+   "w": 5
+  },
+  {
+   "k": "gov",
+   "l": "Governance & integrity",
+   "w": 5
+  },
+  {
+   "k": "rate",
+   "l": "Qualitative rating (panel)",
+   "w": 0
+  }
+ ],
+ "metrics": [
+  {
+   "id": "M01",
+   "domain": "pub",
+   "l": "Indexed papers per faculty (3 yrs)",
+   "type": "perFac",
+   "target": 3,
+   "unit": "papers / faculty",
+   "num": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M02",
+   "domain": "pub",
+   "l": "Weighted publication output per faculty",
+   "type": "perFac",
+   "target": 5,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "D01",
+     1
+    ],
+    [
+     "D02",
+     1
+    ],
+    [
+     "D03",
+     0.5
+    ],
+    [
+     "D07",
+     0.25
+    ],
+    [
+     "D08",
+     2
+    ],
+    [
+     "D09",
+     0.5
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M03",
+   "domain": "pub",
+   "l": "Correct Yenepoya affiliation",
+   "type": "ratio",
+   "target": 100,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "D04",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M04",
+   "domain": "pub",
+   "l": "Lead (first / corresponding) authorship",
+   "type": "ratio",
+   "target": 60,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "D05",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M05",
+   "domain": "impact",
+   "l": "Q1 share of indexed papers",
+   "type": "ratio",
+   "target": 30,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "D02",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M06",
+   "domain": "impact",
+   "l": "Citations per indexed paper",
+   "type": "ratio",
+   "target": 5,
+   "unit": "citations / paper",
+   "num": [
+    [
+     "E01",
+     0.01
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0",
+   "note": "Σcitations ÷ Σindexed papers"
+  },
+  {
+   "id": "M07",
+   "domain": "impact",
+   "l": "Median faculty h-index",
+   "type": "direct",
+   "target": 10,
+   "unit": "h-index",
+   "num": [],
+   "den": [],
+   "code": "E03",
+   "fmt": "0.0"
+  },
+  {
+   "id": "M08",
+   "domain": "impact",
+   "l": "Field-Weighted Citation Impact",
+   "type": "direct",
+   "target": 1.0,
+   "unit": "FWCI (world = 1)",
+   "num": [],
+   "den": [],
+   "code": "E04",
+   "fmt": "0.00"
+  },
+  {
+   "id": "M09",
+   "domain": "impact",
+   "l": "Open-access share",
+   "type": "ratio",
+   "target": 60,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "D06",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M10",
+   "domain": "fund",
+   "l": "Research income per faculty (3 yrs)",
+   "type": "perFac",
+   "target": 3,
+   "unit": "₹ lakh / faculty",
+   "num": [
+    [
+     "C01",
+     1
+    ],
+    [
+     "C02",
+     1
+    ],
+    [
+     "C03",
+     1
+    ],
+    [
+     "C04",
+     1
+    ],
+    [
+     "I03",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M11",
+   "domain": "fund",
+   "l": "External funding per faculty (3 yrs)",
+   "type": "perFac",
+   "target": 2,
+   "unit": "₹ lakh / faculty",
+   "num": [
+    [
+     "C02",
+     1
+    ],
+    [
+     "C03",
+     1
+    ],
+    [
+     "C04",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M12",
+   "domain": "fund",
+   "l": "Grant success rate",
+   "type": "ratio",
+   "target": 30,
+   "unit": "% of applications",
+   "num": [
+    [
+     "C06",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "C05",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M13",
+   "domain": "fund",
+   "l": "Grant applications per faculty (3 yrs)",
+   "type": "perFac",
+   "target": 1,
+   "unit": "applications / faculty",
+   "num": [
+    [
+     "C05",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M14",
+   "domain": "proj",
+   "l": "Project points per faculty",
+   "type": "perFac",
+   "target": 2,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "B01",
+     1
+    ],
+    [
+     "B02",
+     1
+    ],
+    [
+     "B03",
+     2
+    ],
+    [
+     "B04",
+     2
+    ],
+    [
+     "B05",
+     2
+    ],
+    [
+     "B06",
+     2
+    ],
+    [
+     "B07",
+     0.5
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M15",
+   "domain": "proj",
+   "l": "Clinical trials and consultancy per faculty",
+   "type": "perFac",
+   "target": 0.3,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "I01",
+     2
+    ],
+    [
+     "I02",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M16",
+   "domain": "ipr",
+   "l": "IPR points per faculty",
+   "type": "perFac",
+   "target": 0.3,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "G01",
+     2
+    ],
+    [
+     "G02",
+     4
+    ],
+    [
+     "G03",
+     6
+    ],
+    [
+     "G04",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M17",
+   "domain": "ipr",
+   "l": "Translation points per faculty",
+   "type": "perFac",
+   "target": 0.2,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "G05",
+     2
+    ],
+    [
+     "G06",
+     2
+    ],
+    [
+     "G07",
+     2
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M18",
+   "domain": "collab",
+   "l": "International co-authorship",
+   "type": "ratio",
+   "target": 15,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "F01",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M19",
+   "domain": "collab",
+   "l": "Inter-departmental co-authorship",
+   "type": "ratio",
+   "target": 30,
+   "unit": "% of indexed",
+   "num": [
+    [
+     "F03",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "D01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M20",
+   "domain": "collab",
+   "l": "Industry & international engagement per faculty",
+   "type": "perFac",
+   "target": 0.3,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "F02",
+     1
+    ],
+    [
+     "F04",
+     1
+    ],
+    [
+     "B05",
+     2
+    ],
+    [
+     "B06",
+     2
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M21",
+   "domain": "phd",
+   "l": "PhD capacity per faculty",
+   "type": "perFac",
+   "target": 1,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "A07",
+     2
+    ],
+    [
+     "A09",
+     1
+    ],
+    [
+     "H01",
+     1
+    ],
+    [
+     "H02",
+     2
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M22",
+   "domain": "phd",
+   "l": "Guide utilisation",
+   "type": "ratio",
+   "target": 100,
+   "unit": "% of guides with scholars",
+   "num": [
+    [
+     "A08",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "A07",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M23",
+   "domain": "diss",
+   "l": "Dissemination & recognition per faculty",
+   "type": "perFac",
+   "target": 3,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "H03",
+     0.5
+    ],
+    [
+     "H04",
+     1
+    ],
+    [
+     "H06",
+     2
+    ],
+    [
+     "H07",
+     1
+    ],
+    [
+     "H09",
+     0.5
+    ],
+    [
+     "H10",
+     1
+    ],
+    [
+     "H11",
+     0.5
+    ],
+    [
+     "H12",
+     2
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M24",
+   "domain": "diss",
+   "l": "Student research per faculty",
+   "type": "perFac",
+   "target": 1,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "H05",
+     0.5
+    ],
+    [
+     "I04",
+     1
+    ],
+    [
+     "I05",
+     1
+    ],
+    [
+     "I06",
+     1
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M25",
+   "domain": "soc",
+   "l": "Societal impact per faculty",
+   "type": "perFac",
+   "target": 0.5,
+   "unit": "points / faculty",
+   "num": [
+    [
+     "I07",
+     1
+    ],
+    [
+     "I08",
+     1
+    ],
+    [
+     "I09",
+     2
+    ],
+    [
+     "I10",
+     0.5
+    ]
+   ],
+   "den": [],
+   "code": null,
+   "fmt": "0.00"
+  },
+  {
+   "id": "M26",
+   "domain": "eng",
+   "l": "Faculty with ≥1 indexed paper",
+   "type": "ratio",
+   "target": 80,
+   "unit": "% of faculty",
+   "num": [
+    [
+     "A02",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "A01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M27",
+   "domain": "eng",
+   "l": "Faculty with identified research areas",
+   "type": "ratio",
+   "target": 100,
+   "unit": "% of faculty",
+   "num": [
+    [
+     "A03",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "A01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M28",
+   "domain": "eng",
+   "l": "Early-career research engagement",
+   "type": "ratio",
+   "target": 70,
+   "unit": "% of early-career",
+   "num": [
+    [
+     "A06",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "A05",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M29",
+   "domain": "eng",
+   "l": "Faculty with updated research profiles",
+   "type": "ratio",
+   "target": 100,
+   "unit": "% of faculty",
+   "num": [
+    [
+     "A04",
+     1
+    ]
+   ],
+   "den": [
+    [
+     "A01",
+     1
+    ]
+   ],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M30",
+   "domain": "gov",
+   "l": "Governance & integrity checklist",
+   "type": "chk",
+   "target": 100,
+   "unit": "% (Y=1, P=0.5)",
+   "num": [],
+   "den": [],
+   "code": null,
+   "fmt": "0.0"
+  },
+  {
+   "id": "M31",
+   "domain": "rate",
+   "l": "Panel rating (mean of K01–K08)",
+   "type": "rate",
+   "target": 100,
+   "unit": "% of maximum",
+   "num": [],
+   "den": [],
+   "code": null,
+   "fmt": "0.0"
+  }
+ ],
+ "bands": [
+  [
+   75,
+   "A+",
+   "Excellent"
+  ],
+  [
+   60,
+   "A",
+   "Strong"
+  ],
+  [
+   45,
+   "B",
+   "Developing"
+  ],
+  [
+   30,
+   "C",
+   "Emerging"
+  ],
+  [
+   0,
+   "D",
+   "Needs focused support"
+  ]
+ ],
+ "support": [
+  {
+   "code": "M01",
+   "l": "Seed / intramural grant",
+   "channel": "YRC / YDU R&D office"
+  },
+  {
+   "code": "M02",
+   "l": "APC (article processing charge) support",
+   "channel": "YDU R&D office"
+  },
+  {
+   "code": "M03",
+   "l": "Publication and research incentives — awareness / claims",
+   "channel": "YDU R&D office"
+  },
+  {
+   "code": "M04",
+   "l": "Biostatistics and data-analysis support",
+   "channel": "Statistics unit"
+  },
+  {
+   "code": "M05",
+   "l": "Ethics submission guidance",
+   "channel": "Research Ethics Forum / YEC"
+  },
+  {
+   "code": "M06",
+   "l": "Grant-writing workshop (ICMR / DST / DBT / ANRF)",
+   "channel": "YRC"
+  },
+  {
+   "code": "M07",
+   "l": "Research methodology training",
+   "channel": "YRC / PG-PhD Research Vertical"
+  },
+  {
+   "code": "M08",
+   "l": "Patent, copyright and IPR filing",
+   "channel": "Innovation & IPR Forum / Technology Incubator"
+  },
+  {
+   "code": "M09",
+   "l": "Laboratory, equipment or core-facility access",
+   "channel": "YRC"
+  },
+  {
+   "code": "M10",
+   "l": "Interdisciplinary collaboration match-making",
+   "channel": "Interdisciplinary Faculty Research Forum"
+  },
+  {
+   "code": "M11",
+   "l": "PhD guide recognition and scholar intake",
+   "channel": "PG/PhD Research Vertical"
+  },
+  {
+   "code": "M12",
+   "l": "Clinical-trial set-up and CTRI registration",
+   "channel": "Clinical Trial Forum"
+  },
+  {
+   "code": "M13",
+   "l": "Student research (ICMR-STS, UG projects)",
+   "channel": "Student Research Forum / Genesis club"
+  },
+  {
+   "code": "M14",
+   "l": "Library, databases and bibliometric tools (Scopus/SciVal)",
+   "channel": "Central Library"
+  },
+  {
+   "code": "M15",
+   "l": "Manuscript writing and language editing",
+   "channel": "YRC"
+  },
+  {
+   "code": "M16",
+   "l": "Protected research time / workload policy",
+   "channel": "Office of the Principal/Dean"
+  },
+  {
+   "code": "M17",
+   "l": "International collaboration and funding links",
+   "channel": "YDU International Relations"
+  }
+ ]
+}

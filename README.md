@@ -1,56 +1,64 @@
-# YMC R&D Department Assessment
+# R&D Department Assessment — v2
 
-A web tool for the Research and Development Committee (RDC) of Yenepoya Medical College. It supports the department-wise visits from 4 to 16 January 2027, with reports due on 30 January 2027.
+**Live:** https://ymcrd.vercel.app · Built for the Research & Development Committee, Yenepoya Medical College. The visits run from 4 to 16 January 2027, and reports are due on 30 January 2027. Any institution can adapt it.
 
-**What it does**
-- **Two separate entries per department.** The HOD fills a self-entry before the visit. The visiting team fills its own entry during or after the visit, with verification.
-- **Information collected.** Figures for 2024–2026 on projects, grants, publications (indexed, Q1/Q2, Yenepoya affiliation), books and chapters, patents and copyrights, PhD capacity, presentations, conferences and workshops, awards, CTRI trials, consultancy, MoUs and student research. Also a 14-item governance checklist, a 7-item qualitative rating (1–5), a SWOT, proposed thrust areas, support needed and recommendations.
-- **R&D Index (0–100) and band (A+ to D).** The weights and targets are drafts that the committee can edit.
-- **Dashboard.** Institute and team views, a domain heatmap, year-wise output, support demand, and the baseline from the priority-mapping sheet.
-- **Department report.** A printable page, using Print / PDF in the browser.
-- **HOD vs Team comparison.** Discrepancies are flagged for a second look.
-- **Visit schedule tracker** for the six teams.
-- **Export to Excel.** Sheets: README, Summary, Entries_HOD, Entries_Team, SWOT, Visits, Baseline_Mapping and Weights.
+## What's included
+| Part | Where | Purpose |
+|---|---|---|
+| Web portal | `index.html`, `assets/` | Dashboard, department profiles, entry forms, upload and auto-mapping, visit schedule, HOD vs Team comparison, reports (print or PDF), Excel export |
+| Word forms (96) | `forms/word/HOD/`, `forms/word/TEAM/` | One HOD self-assessment and one visiting-team form per department (47), plus a BLANK version |
+| PDF forms (96) | `forms/pdf/…` | Fillable on screen, or printed and handwritten |
+| Master Excel | `excel/YMC_RD_Master_Workbook.xlsx` | Works offline. About 10,800 live formulas: 31 metrics, 12 domains, index, bands, dashboard, printable department profile |
+| Backend | `google-apps-script/Code.gs` | Shared Google Sheet, with a Drive folder for each department to hold uploaded forms |
+| Single source | `config/schema.json`, `config/institution.json`, `tools/` | Fields, metrics, departments. Rebuilding regenerates the forms and the Excel workbook |
 
-The faculty baseline (counts and stated priority areas) is built into the page from the mapping workbook. **No faculty names are included.**
+## How the codes tie everything together
+Every item has a permanent code: A01 to A13 for the snapshot, B to I for yearly indicators (stored as `D01_2025` and so on), J for the checklist, K for ratings, L for SWOT and the plan, M for support, and N for verification. The same code is used on:
+- the printed forms;
+- the PDF field names;
+- the Excel column headers;
+- the database keys.
 
----
+That shared code is how an uploaded form maps itself onto the right fields.
 
-## One-time setup: connect the Google Sheet (about 10 minutes, no coding)
+## Upload and auto-mapping
+- **Word (.docx):** read exactly, using the code in the first column of each row.
+- **Fillable PDF:** read exactly, from the form-field names.
+- **Scanned PDF or photos:** the QR code identifies the department and form type. Text recognition (Tesseract, in the browser) finds the row codes, then reads each answer box on its own:
+  - digits only for numbers;
+  - Y/P/N for the checklist;
+  - ink detection for ticks.
 
-1. **Create the sheet.** Go to sheets.google.com and create a blank sheet named **YMC RD Assessment 2027**. Use the Google account that should own the data, such as your Yenepoya account.
-2. **Open Apps Script.** In that sheet, go to **Extensions → Apps Script**.
-3. **Paste the code.** Delete what is shown, paste the whole of `google-apps-script/Code.gs`, and save with the disk icon.
-4. **Set your access codes.** Change the two lines at the top:
-   - `ENTRY_CODE`: give this to the HODs and all RDC team members.
-   - `ADMIN_CODE`: keep this for yourself, the Chairperson and the Convener. Only this code can change weights, teams and support rules, or delete entries.
-5. *(Optional)* Choose `setup` in the function list and click **Run ▶** to create the tabs now. Google will ask you to authorise; choose **Advanced → Go to project → Allow**.
-6. **Deploy the web app.** Click **Deploy → New deployment → ⚙ → Web app** and set:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
+  Values that look implausible or have low confidence are highlighted for checking before anything is saved.
 
-   Then click **Deploy** and copy the **Web app URL**, which ends in `/exec`.
-7. **Connect the site.** Open the site, go to **Method & settings → Connection**, paste the URL, enter your admin code, and click **Connect & load**.
-   - So that colleagues only need the access code: open `index.html`, find `const BACKEND_URL_DEFAULT = '';`, paste the URL between the quotes, and redeploy. Or send the URL to Claude to do this for you.
-8. **Set up the committee details** in **Method & settings**:
-   - Fill in the six teams (chairperson, convenor, members).
-   - Fill in the support provisions from the YDU and YRC circulars (APC, incentives, seed grant).
-   - Adjust the weights if the committee wishes.
-   - Click **Save**.
+  In tests on printed forms, about 95% of values were read correctly. Handwriting will be lower, so the review step is essential.
 
-**If you change Code.gs later:** go to Deploy → Manage deployments → ✏ → Version: *New version* → Deploy. The URL stays the same.
+## One-time setup (Google Sheet + Drive)
+1. Create a Google Sheet, open **Extensions → Apps Script**, and paste in `google-apps-script/Code.gs`.
+2. Change `ENTRY_CODE` and `ADMIN_CODE`.
+3. Run `setup` once and allow access to Sheets and Drive.
+4. **Deploy → New deployment → Web app.** Set Execute as **Me** and Who has access to **Anyone**, then copy the `/exec` URL.
+5. Paste the URL into `BACKEND_URL_DEFAULT` at the top of `assets/app.js` and push. Alternatively, each user can enter it under *Method & settings*.
 
-## Day-to-day use
-- **HODs:** go to *Enter / edit assessment*, choose the department and *HOD self-entry*, fill it in, and save. You can come back and edit at any time.
-- **Team heads:** go to *Visit schedule*, record the date agreed with the HOD, and update the status after the visit.
-- **Visiting team:** go to *Enter / edit assessment*, choose *Visiting R&D team*, and verify the figures against the documents. Then fill in the SWOT, the support needed and the recommendations.
-- **Writing the report:** in *Department view*, click *Print / PDF report* for each department, and use *Export Excel* for the consolidated analysis.
+## Rebuilding after changes to fields, departments or the logo
+```
+python3 tools/schema.py <priority-mapping.xlsx>   # writes config/*.json (baseline aggregates only, no names)
+node tools/build_forms_docx.js                     # needs: npm i docx qrcode
+python3 tools/build_forms_pdf.py                   # needs: reportlab
+python3 tools/build_excel.py                       # needs: openpyxl
+```
+Put the institution logo at `assets/logo.png`. The site, the forms and the reports pick it up automatically.
 
-## Privacy and security notes
-- The data lives only in your Google Sheet. The website itself stores nothing.
-- The access code is a simple shared password. It is suitable for internal committee data, not for patient or confidential personnel data. Do not enter patient information.
-- If you choose *Local mode*, data is saved in that browser only. Use *Download JSON backup* to move it, and *Import JSON backup* to merge it into the shared sheet.
+## Scoring (draft, for the RDC to ratify)
+- **Metric score** = min(100, value ÷ target × 100). Per-faculty targets are multiplied by a factor for the department group.
+- **Domain score** = mean of its metric scores.
+- **R&D Index** = weighted mean of the domain scores.
+- **Draft domain weights:** Publications 15, Impact 10, Funding 15, Projects 10, IPR 10, Collaboration 10, PhD 10, Dissemination 5, Societal 5, Engagement 5, Governance 5, Panel rating 0.
+- **Bands:** A+ ≥ 75, A ≥ 60, B ≥ 45, C ≥ 30, D below 30.
 
-## Files
-- `index.html`: the complete website, a single file. Chart.js 4.4.1 and SheetJS 0.18.5 load from cdnjs.
-- `google-apps-script/Code.gs`: the Google Sheet backend.
+The index exists to direct support, not to rank departments for reward. This follows the spirit of DORA and the Leiden Manifesto.
+
+## Privacy
+- The site holds department-level counts only. No faculty names are included.
+- Assessment data lives in the institution's own Google Sheet and Drive.
+- Do not enter patient information.
