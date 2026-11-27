@@ -25,7 +25,8 @@
   "Clinical — surgical & allied",
   "Super-speciality — medical",
   "Super-speciality — surgical",
-  "Allied health & support"
+  "Audiology & Speech-Language Pathology",
+  "Support departments"
  ],
  "teams": 6,
  "departments": [
@@ -1304,7 +1305,7 @@
    "code": "ASLP",
    "id": "aslp",
    "name": "Audiology & Speech-Language Pathology",
-   "group": "Allied health & support",
+   "group": "Audiology & Speech-Language Pathology",
    "inMappingSheet": true,
    "faculty": 10,
    "cadre": {
@@ -1343,7 +1344,7 @@
    "code": "HADM",
    "id": "hadm",
    "name": "Hospital Administration",
-   "group": "Allied health & support",
+   "group": "Support departments",
    "inMappingSheet": false,
    "faculty": 0,
    "cadre": {},
@@ -1357,7 +1358,7 @@
    "code": "BSTA",
    "id": "bsta",
    "name": "Biostatistics",
-   "group": "Allied health & support",
+   "group": "Support departments",
    "inMappingSheet": false,
    "faculty": 0,
    "cadre": {},

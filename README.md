@@ -8,7 +8,8 @@
 | Web portal | `index.html`, `assets/` | Dashboard, department profiles, entry forms, upload and auto-mapping, visit schedule, HOD vs Team comparison, reports (print or PDF), Excel export |
 | Word forms (96) | `forms/word/HOD/`, `forms/word/TEAM/` | One HOD self-assessment and one visiting-team form per department (47), plus a BLANK version |
 | PDF forms (96) | `forms/pdf/…` | Fillable on screen, or printed and handwritten |
-| Master Excel | `excel/YMC_RD_Master_Workbook.xlsx` | Works offline. About 10,800 live formulas: 31 metrics, 12 domains, index, bands, dashboard, printable department profile |
+| Master Excel (common file) | `excel/YMC_RD_Master_Workbook.xlsx` | Works offline. One form-style sheet per department (HOD columns D–F, team columns G–I) feeding about 34,000 live formulas: 31 metrics, 12 domains, index, bands, dashboard, printable profile. Uploading it to the portal imports every department at once |
+| Department Excel files (47) | `excel/departments/` | The same layout as one master sheet, for circulating. Upload one to the portal, or paste cells D:I into the master |
 | Backend | `google-apps-script/Code.gs` | Shared Google Sheet, with a Drive folder for each department to hold uploaded forms |
 | Single source | `config/schema.json`, `config/institution.json`, `tools/` | Fields, metrics, departments. Rebuilding regenerates the forms and the Excel workbook |
 
@@ -22,6 +23,7 @@ Every item has a permanent code: A01 to A13 for the snapshot, B to I for yearly 
 That shared code is how an uploaded form maps itself onto the right fields.
 
 ## Upload and auto-mapping
+- **Excel (department file or Master workbook):** read exactly, by the codes in column A.
 - **Word (.docx):** read exactly, using the code in the first column of each row.
 - **Fillable PDF:** read exactly, from the form-field names.
 - **Scanned PDF or photos:** the QR code identifies the department and form type. Text recognition (Tesseract, in the browser) finds the row codes, then reads each answer box on its own:

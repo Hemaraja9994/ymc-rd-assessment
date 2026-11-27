@@ -95,7 +95,7 @@ async function buildForm(dept, formType) {
     p([], { after: 0 }),
     new Paragraph({ children: [t(title, { bold: true, size: 28, color: 'FFFFFF' })], alignment: AlignmentType.CENTER, shading: { fill: NAVY, type: ShadingType.CLEAR, color: 'auto' }, spacing: { before: 60, after: 0 } }),
     new Paragraph({ children: [t(INST.exercise + ' · ' + INST.reference, { size: 18, color: NAVY })], alignment: AlignmentType.CENTER, shading: { fill: 'F5A318', type: ShadingType.CLEAR, color: 'auto' }, spacing: { after: 120 } }),
-    p([t('Department: ', { bold: true, size: 24 }), t(dept ? dept.name : '______________________________________', { bold: true, size: 24, color: TEAL }), t(dept ? `   (${dept.group})` : '', { size: 18, color: GREY })], { after: 100 }),
+    p([t('Department: ', { bold: true, size: 24 }), t(dept ? dept.name : '______________________________________', { bold: true, size: 24, color: TEAL }), t(dept && dept.group !== dept.name ? `   (${dept.group})` : '', { size: 18, color: GREY })], { after: 100 }),
     table(idW, metaRows.map(([c, l, v]) => rowH([codeCell(c, idW[0]), cell(l, idW[1], { font: { bold: true, size: 18 } }), cell(v, idW[2], { font: { size: 19, bold: !!v } })], 380))),
     p(t('How to complete this form', { bold: true, size: 21, color: NAVY }), { before: 160, after: 40 }),
     ...[

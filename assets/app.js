@@ -408,7 +408,8 @@ async function handleFiles(files){
   try{
     for(const file of files){
       const name=file.name.toLowerCase();
-      if(name.endsWith('.docx')){prog('Reading Word form '+esc(file.name)+'…');await readDocx(file);UP.method.push('Word form (exact)')}
+      if(/\.xlsx?$/.test(name)){prog('Reading Excel '+esc(file.name)+'…');const multi=await readXlsx(file);if(multi){prog('');return}UP.method.push('Excel department sheet (exact)')}
+      else if(name.endsWith('.docx')){prog('Reading Word form '+esc(file.name)+'…');await readDocx(file);UP.method.push('Word form (exact)')}
       else if(name.endsWith('.pdf')){prog('Reading PDF '+esc(file.name)+'…');await readPdf(file,prog)}
       else if(/\.(jpe?g|png|webp)$/.test(name)){const c=await fileToCanvas(file);UP.previews.push(c.toDataURL('image/jpeg',.6));await ocrCanvas(c,prog);UP.method.push('Photo (text recognition)')}
       else toast('Skipped '+file.name+' (unsupported type)');
@@ -433,6 +434,43 @@ async function readDocx(file){
     else setVal(code,normVal(code,vals[vals.length-1]),1);
   }
   const all=[...doc.getElementsByTagNameNS(W,'t')].map(t=>t.textContent).join(' ');const id=parseFormId(UP.meta.X01||all);if(id)UP.meta.id=id;
+}
+/* Excel: a department file (one sheet 'Form') or the Master workbook (one sheet per department).
+   Column A = code; D–F = HOD (2024–26 or one value in D); G–I = visiting team.  Returns true when it handled a multi-department import. */
+async function readXlsx(file){
+  const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});const found=[];
+  for(const name of wb.SheetNames){const ws=wb.Sheets[name];const id=String(ws.B3?.v||'').match(/YMCRD-XLSX-([A-Z]{2,5})/);if(!id)continue;
+    const d=deptByCode(id[1]);if(!d)continue;const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+    const out={HOD:{v:{},meta:{}},TEAM:{v:{},meta:{}}};
+    rows.forEach(r=>{const code=String(r[0]||'').trim().toUpperCase();
+      for(const [src,base] of [['HOD',3],['TEAM',6]]){
+        if(/^X0\d$/.test(code)){const x=r[base];if(x!==''&&x!==null)out[src].meta[code]=String(x);continue}
+        const f=FBY[code];if(!f)continue;
+        if(f.kind==='year')YEARS.forEach((y,j)=>{const v=normVal(code,r[base+j]);if(v!==null)out[src].v[code+'_'+y]=v});
+        else{const v=normVal(code,r[base]);if(v!==null)out[src].v[code]=v}
+      }});
+    found.push({d,out});
+  }
+  if(!found.length)throw new Error('No department sheet found (cell B3 should read YMCRD-XLSX-<code>).');
+  if(found.length===1){const {d,out}=found[0];const src=Object.keys(out.TEAM.v).length?'TEAM':'HOD';
+    UP.xlsx=out;UP.meta.id={source:src,code:d.code};UP.values=clone(out[src].v);Object.assign(UP.meta,out[src].meta);Object.keys(UP.values).forEach(k=>UP.conf[k]=1);return false}
+  renderBatch(found,file);return true;
+}
+function renderBatch(found,file){
+  const rows=found.map(x=>({...x,nH:Object.keys(x.out.HOD.v).length,nT:Object.keys(x.out.TEAM.v).length})).filter(x=>x.nH||x.nT);
+  $('#upReview').innerHTML=`<div class="card"><h2>Import from the master workbook</h2><p class="small">${rows.length} of ${found.length} department sheets contain data. Each HOD and team column set becomes that department's HOD or team record.</p>
+   <div class="toolbar"><div><label for="bMerge">When a department already has data</label><select id="bMerge"><option value="fill">Fill only blank fields</option><option value="over">Overwrite with workbook values</option></select></div></div>
+   <div class="tw"><table><thead><tr><th>Department</th><th class="n">HOD values</th><th class="n">Team values</th><th>Already saved</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.d.name)}</td><td class="n">${x.nH}</td><td class="n">${x.nT}</td><td class="small">${[getEntry(x.d.id,'HOD')?'HOD':'',getEntry(x.d.id,'TEAM')?'Team':''].filter(Boolean).join(', ')||'—'}</td></tr>`).join('')}</tbody></table></div>
+   <div class="btns" style="margin-top:12px"><button class="btn" id="btnBatch" ${rows.length?'':'disabled'}>✓ Import all</button><button class="btn alt" id="btnUpCancel">Discard</button><span class="small muted" id="upNote"></span></div></div>`;
+  $('#btnUpCancel').onclick=()=>{UP=null;$('#upReview').innerHTML=''};
+  $('#btnBatch').onclick=async()=>{const mode=$('#bMerge').value;let n=0;$('#btnBatch').disabled=true;
+    try{for(const x of rows)for(const src of ['HOD','TEAM']){const part=x.out[src];if(!Object.keys(part.v).length)continue;
+        const old=getEntry(x.d.id,src);const e=old?clone(old):{id:entryId(x.d.id,src),deptId:x.d.id,dept:x.d.name,source:src,v:{},files:[]};
+        Object.entries(part.v).forEach(([k,v])=>{if(mode==='fill'&&e.v[k]!==undefined&&e.v[k]!=='')return;e.v[k]=v});
+        e.by=part.meta.X02||e.by||'Excel import';e.desig=part.meta.X03||e.desig||'';e.teamNo=String(part.meta.X05||e.teamNo||'').replace(/[^0-9]/g,'');e.date=e.date||new Date().toISOString().slice(0,10);
+        $('#upNote').textContent=`Saving ${x.d.name} (${srcLabel(src)})…`;await saveEntryObj(e);n++}
+      toast(`${n} department records imported ✓`,4000);UP=null;$('#upReview').innerHTML='';refreshAll()}
+    catch(err){toast('Import stopped: '+err.message,6000);$('#btnBatch').disabled=false}};
 }
 /* PDF: filled form fields are read directly; a scan is rendered and OCR'd */
 async function readPdf(file,prog){
@@ -544,6 +582,8 @@ function renderReview(){
   $('#upOnly').onchange=()=>{filt();$$('#upTable tr.grp').forEach(g=>g.style.display=$('#upOnly').checked?'none':'')};filt();$$('#upTable tr.grp').forEach(g=>g.style.display='none');
   $('#btnUpCancel').onclick=()=>{UP=null;$('#upReview').innerHTML=''};
   $('#btnUpSave').onclick=saveUpload;
+  if(UP.xlsx)$('#upSrc').onchange=()=>{const src=$('#upSrc').value;UP.values=clone(UP.xlsx[src].v);UP.conf={};Object.keys(UP.values).forEach(k=>UP.conf[k]=1);
+    UP.meta={...UP.meta,X02:'',X03:'',X05:'',...UP.xlsx[src].meta,id:{source:src,code:UP.meta.id.code}};const dsel=$('#upDept').value;renderReview();$('#upDept').value=dsel};
   window.scrollTo(0,$('#upReview').offsetTop-10);
 }
 async function saveUpload(){
@@ -672,13 +712,14 @@ function renderForms(){
   $('#bulkLinks').innerHTML=[
     ['forms/YMCRD_Forms_Word_All.zip','All Word forms (.zip)','HOD and team forms for every department'],
     ['forms/YMCRD_Forms_PDF_All.zip','All PDF forms (.zip)','Fillable and printable versions'],
-    ['excel/YMC_RD_Master_Workbook.xlsx','Master Excel workbook','Data entry for all departments, built-in metrics, index, dashboard'],
+    ['excel/YMC_RD_Master_Workbook.xlsx','Master Excel workbook (common file)','One sheet per department, HOD and team columns, live metrics, index, dashboard. Can be uploaded here to import every department'],
+    ['excel/YMCRD_Department_Excel_All.zip','All department Excel files (.zip)','One file per department, same layout as the master sheets'],
     [formPath('docx','HOD','BLANK'),'Blank HOD form (Word)','Department name written in by hand'],
     [formPath('pdf','TEAM','BLANK'),'Blank team form (PDF)','For any department not listed'],
     ['google-apps-script/Code.gs','Google Apps Script backend','For the IT team / admin']
   ].map(([h,t,s])=>`<a class="card" style="margin:0;text-decoration:none" href="${h}" download><b>⬇ ${esc(t)}</b><br><span class="small muted">${esc(s)}</span></a>`).join('');
   const q=($('#formFilter').value||'').toLowerCase();
-  $('#formTable').innerHTML=`<table><thead><tr><th>Department</th><th>Group</th><th>HOD self-assessment</th><th>Visiting-team assessment</th></tr></thead><tbody>${DEPTS.filter(d=>d.name.toLowerCase().includes(q)).map(d=>`<tr><td>${esc(d.name)} <span class="muted small">(${d.code})</span></td><td class="small muted">${esc(d.group)}</td><td><a href="${formPath('docx','HOD',d.code)}" download>Word</a> · <a href="${formPath('pdf','HOD',d.code)}" target="_blank" rel="noopener">PDF</a></td><td><a href="${formPath('docx','TEAM',d.code)}" download>Word</a> · <a href="${formPath('pdf','TEAM',d.code)}" target="_blank" rel="noopener">PDF</a></td></tr>`).join('')}</tbody></table>`;
+  $('#formTable').innerHTML=`<table><thead><tr><th>Department</th><th>Group</th><th>HOD self-assessment</th><th>Visiting-team assessment</th><th>Excel (HOD + team)</th></tr></thead><tbody>${DEPTS.filter(d=>d.name.toLowerCase().includes(q)).map(d=>`<tr><td>${esc(d.name)} <span class="muted small">(${d.code})</span></td><td class="small muted">${esc(d.group)}</td><td><a href="${formPath('docx','HOD',d.code)}" download>Word</a> · <a href="${formPath('pdf','HOD',d.code)}" target="_blank" rel="noopener">PDF</a></td><td><a href="${formPath('docx','TEAM',d.code)}" download>Word</a> · <a href="${formPath('pdf','TEAM',d.code)}" target="_blank" rel="noopener">PDF</a></td><td><a href="excel/departments/YMCRD_${d.code}.xlsx" download>Excel</a></td></tr>`).join('')}</tbody></table>`;
 }
 
 /* ------------------------------ settings ------------------------------ */

@@ -267,7 +267,7 @@ BANDS = [[75,"A+","Excellent"],[60,"A","Strong"],[45,"B","Developing"],[30,"C","
 
 # ---------------- departments ----------------
 GROUPS = ["Pre-clinical","Para-clinical","Clinical — medical & allied","Clinical — surgical & allied",
-          "Super-speciality — medical","Super-speciality — surgical","Allied health & support"]
+          "Super-speciality — medical","Super-speciality — surgical","Audiology & Speech-Language Pathology","Support departments"]
 DEPTS = [
  # code, name, group, [(sheet, unit-label or None)]
  ("ANAT","Anatomy",0,[("Anatomy",None)]),
@@ -315,8 +315,8 @@ DEPTS = [
  ("VASC","Vascular Surgery",5,[("Super splty","Vascular Surgery")]),
  ("GONC","Gynaecological Oncology",5,[("Super splty","M.Ch - Gynaecological Oncology")]),
  ("ASLP","Audiology & Speech-Language Pathology",6,[("Audiology and Speech Language P",None)]),
- ("HADM","Hospital Administration",6,[]),
- ("BSTA","Biostatistics",6,[]),
+ ("HADM","Hospital Administration",7,[]),
+ ("BSTA","Biostatistics",7,[]),
 ]
 
 def baseline(xlsx):

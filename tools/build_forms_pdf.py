@@ -144,7 +144,7 @@ class Form:
         self.y -= 20*mm
         self.text("Department:", ML, self.y, "DVB", 11.5)
         dx = ML + pdfmetrics.stringWidth("Department:", "DVB", 11.5) + 2.5*mm
-        if d: self.text(d["name"], dx, self.y, "DVB", 11.5, TEAL); self.text(f"({d['group']})", dx + 2*mm + pdfmetrics.stringWidth(d["name"], "DVB", 11.5), self.y, "DV", 8, GREY)
+        if d: self.text(d["name"], dx, self.y, "DVB", 11.5, TEAL); d["group"] != d["name"] and self.text(f"({d['group']})", dx + 2*mm + pdfmetrics.stringWidth(d["name"], "DVB", 11.5), self.y, "DV", 8, GREY)
         else: self.field("deptName", dx, self.y - 2*mm, 110*mm, 6.5*mm)
         self.y -= 5*mm
         meta = [("X01", "Form ID", self.fid), ("X02", "Completed by (HOD name)" if isHod else "Completed by (team convenor)", ""),

@@ -47,7 +47,8 @@ title(ws, f"{INST['name']} — {INST['committee']}: Master Workbook", f"{INST['e
 rows = [
  ("What this workbook does", ""),
  ("1", "Departments: allot teams, visit dates and status (yellow cells)."),
- ("2", "HOD_Data: one row per department for the HOD self-assessment. Team_Data: the same for the visiting team. Type in the yellow cells; the codes in row 1 match the Word/PDF forms."),
+ ("2", "Department sheets (tabs named by code: ANAT, PHYS … ASLP): one form-style sheet per department, the same layout as the Word/PDF forms. Type in the yellow cells: columns D–F = HOD self-assessment, G–I = visiting team. A standalone file for each department, with the same layout, can be pasted in here (cells D:I) or uploaded to the portal."),
+ ("2a", "HOD_Data / Team_Data: automatic one-row-per-department mirrors of the department sheets, used by every calculation. Do not type there."),
  ("3", "HOD_Metrics / Team_Metrics: calculated automatically. They hold the 31 advanced metrics, the metric scores, 12 domain scores, the R&D Index and the band. Do not type here."),
  ("4", "Summary and Dashboard: an institute view with charts. Dept_Profile: choose a department in cell B3 to see a printable one-page profile."),
  ("5", "Settings: domain weights, metric targets, department-group factors and band thresholds. Change these only as agreed by the RDC; every formula updates."),
@@ -59,7 +60,7 @@ rows = [
  ("Checklist J01–J16", "Y / P / N / NA (drop-down)"), ("Rating K01–K08", "1–5 (drop-down)"), ("Support M01–M17", "Y if needed (drop-down)"),
  ("Verification N01–N09", "Y / P / N (team only)"), ("Amounts", "₹ lakh"),
  ("", ""),
- ("Example of expected format", "Row for a department of 10 faculty: A01 = 10; D01_2024 = 4, D01_2025 = 6, D01_2026 = 8; D02_2025 = 2; C02_2026 = 12.5 (₹ lakh); J04 = Y; K01 = 4; L01 = 'Two ICMR projects ongoing' (one point per line)."),
+ ("Example of expected format", "In a department sheet, for 10 faculty: row A01 → D = 10; row D01 → D/E/F = 4, 6, 8 (2024, 2025, 2026); row C02 → F = 12.5 (₹ lakh in 2026); row J04 → D = Y; row K01 → D = 4; row L01 → D = 'Two ICMR projects ongoing' (one point per line). Team values go in G–I the same way."),
  ("", ""),
  ("Index method", "Metric score = MIN(100, value ÷ target × 100). Per-faculty targets are multiplied by the group factor. Domain score = average of its metric scores (unreported ratios and bibliometrics are skipped; a domain with no data scores 0, except the panel rating, which is then left out). R&D Index = weighted mean of the domain scores. Bands: " + ", ".join(f"{b[1]} ≥ {b[0]}" for b in SCH["bands"]) + "."),
  ("Status", "The weights and targets are drafts for the RDC to ratify. The index is for directing support, not for ranking departments for reward."),
@@ -112,37 +113,110 @@ dv = DataValidation(type="whole", operator="between", formula1="1", formula2=str
 for col, w in zip("ABCDEFGHIJKL", (7, 36, 28, 11, 11, 8, 12, 16, 24, 22, 22, 30)): dp.column_dimensions[col].width = w
 dp.freeze_panes = "C4"
 
-# ---------- Data sheets ----------
+# ---------- Department form sheets (input) + Data sheets (automatic mirrors) ----------
+# One layout for every department: rows = fields, columns D–F = HOD (2024–26 or a single value in D),
+# G–I = Visiting team. The same layout is used for the standalone department files.
+FORM_FIRST = 9
+FORM_ROWS = []          # ('meta', code, label) | ('sec', section) | ('field', field)
+for code, label in [("X02", "Completed by (name)"), ("X03", "Designation / role"), ("X04", "Date of completion / visit"), ("X05", "Visiting team no.")]:
+    FORM_ROWS.append(("meta", code, label))
+for sec in SCH["sections"]:
+    FORM_ROWS.append(("sec", sec, None))
+    for f in FIELDS:
+        if f["sec"] == sec["id"]: FORM_ROWS.append(("field", f, None))
+ROWOF = {}
+for i, item in enumerate(FORM_ROWS):
+    if item[0] == "meta": ROWOF[item[1]] = FORM_FIRST + i
+    elif item[0] == "field": ROWOF[item[1]["code"]] = FORM_FIRST + i
+HCOL, TCOL = ["D", "E", "F"], ["G", "H", "I"]
+def form_cell(code, src, year=None):
+    cols = HCOL if src == "HOD" else TCOL
+    f = FB.get(code)
+    if f and f["kind"] == "year": return f"{cols[YEARS.index(year)]}{ROWOF[code]}"
+    return f"{cols[0]}{ROWOF[code]}"
+
+def form_sheet(ws, d, master_row=None):
+    ws.sheet_properties.tabColor = "0E5F73"
+    ws["A1"] = f"{d['name']} — {INST['exercise']}"; ws["A1"].font = F(size=14, bold=True, color=NAVY)
+    ws["A2"] = f"{INST['name']} · {INST['committee']}" + (f" · {d['group']}" if d['group'] != d['name'] else ""); ws["A2"].font = F(size=9, italic=True, color="5B6578")
+    ws["A3"] = "Form ID"; ws["A3"].font = F(bold=True); ws["B3"] = f"YMCRD-XLSX-{d['code']}"; ws["B3"].font = F(bold=True, color=TEAL)
+    if master_row:
+        r = master_row
+        ws["A4"] = "Live"; ws["A4"].font = F(bold=True)
+        ws["B4"] = f'="HOD index: "&IF(HOD_Metrics!{HM_IX}{r}="","—",TEXT(HOD_Metrics!{HM_IX}{r},"0.0")&"  ("&HOD_Metrics!{HM_BD}{r}&")")&"     Team index: "&IF(Team_Metrics!{TM_IX}{r}="","—",TEXT(Team_Metrics!{TM_IX}{r},"0.0")&"  ("&Team_Metrics!{TM_BD}{r}&")")'
+        ws["B4"].font = F(bold=True, color=TEAL)
+        ws["B5"] = "Type in the yellow cells: columns D–F for the HOD self-assessment, G–I for the visiting team. Everything else in the workbook updates automatically."
+    else:
+        ws["B4"] = "Fill the yellow cells: D–F = HOD self-assessment, G–I = visiting team (2024 · 2025 · 2026, or one value). Keep the codes in column A unchanged."
+        ws["B5"] = f"Then upload this file at ymcrd.vercel.app → Upload forms, or copy cells D{FORM_FIRST}:I{FORM_FIRST+len(FORM_ROWS)-1} into sheet '{d['code']}' of the Master workbook (same layout)."
+    for c in ("B4", "B5"): ws[c].alignment = Alignment(wrap_text=False)
+    ws["B5"].font = F(size=9, italic=True, color="5B6578")
+    for c, v in (("A6", "Code"), ("B6", "Item"), ("C6", "Answer / unit"), ("D6", "HOD self-assessment"), ("G6", "Visiting team")):
+        ws[c] = v
+    ws.merge_cells("D6:F6"); ws.merge_cells("G6:I6")
+    for j, v in enumerate(["", "", ""] + [str(y) for y in YEARS] * 2, 1):
+        if v: ws.cell(7, j, v)
+    ws["B7"] = "(yearly items: one column per year · other items: first column)"
+    for r in (6, 7):
+        for j in range(1, 10):
+            c = ws.cell(r, j); c.font = F(bold=True, color="FFFFFF", size=9 if r == 7 else 10); c.fill = HFILL; c.alignment = CENTER
+    vals = {"chk": [], "verify": [], "rate": [], "tick": [], "num": []}
+    for i, item in enumerate(FORM_ROWS):
+        r = FORM_FIRST + i
+        if item[0] == "sec":
+            sec = item[1]; ws.cell(r, 1, f"{sec['id']}. {sec['title']}" + (f" — {sec['note']}" if sec["note"] else ""))
+            ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=9)
+            ws.cell(r, 1).font = F(bold=True, color=NAVY); ws.cell(r, 1).fill = SUB; continue
+        if item[0] == "meta":
+            code, label, kind, team_only = item[1], item[2], "meta", False
+        else:
+            f = item[1]; code, label, kind = f["code"], f["label"] + (f" ({f['unit']})" if f.get("unit") and f["unit"] != "number" else ""), f["kind"]
+            team_only = "HOD" not in f["forms"]
+            if code == "N10": kind = "text"
+        ws.cell(r, 1, code).font = F(bold=True, color=TEAL); ws.cell(r, 2, label).alignment = WRAP
+        ws.cell(r, 3, {"chk": "Y/P/N/NA", "verify": "Y/P/N", "rate": "1–5", "tick": "Y if needed", "text": "text", "meta": "text", "year": "number / year", "num": "number"}[kind]).font = F(size=8, color="5B6578")
+        for cols, side in ((HCOL, "HOD"), (TCOL, "TEAM")):
+            grey = side == "HOD" and team_only
+            if kind == "year":
+                for c in cols:
+                    cell = ws[f"{c}{r}"]; cell.fill = GREYF if grey else INPUT; cell.border = BOX
+                if not grey: vals["num"].append(f"{cols[0]}{r}:{cols[-1]}{r}")
+            else:
+                ws.merge_cells(f"{cols[0]}{r}:{cols[-1]}{r}")
+                cell = ws[f"{cols[0]}{r}"]; cell.fill = GREYF if grey else INPUT; cell.border = BOX
+                if kind in ("text", "meta"): cell.alignment = WRAP
+                elif kind == "num" and not grey: vals["num"].append(f"{cols[0]}{r}")
+                if kind in vals and kind != "num" and not grey: vals[kind].append(f"{cols[0]}{r}")
+        if kind == "text": ws.row_dimensions[r].height = 60
+    for kind, f1, typ, kw in (("chk", '"Y,P,N,NA"', "list", {}), ("verify", '"Y,P,N"', "list", {}), ("tick", '"Y"', "list", {}),
+                              ("rate", "1", "whole", {"operator": "between", "formula2": "5"}), ("num", "0", "decimal", {"operator": "greaterThanOrEqual"})):
+        if vals[kind]:
+            v = DataValidation(type=typ, formula1=f1, allow_blank=True, **kw); ws.add_data_validation(v)
+            for rg in vals[kind]: v.add(rg)
+    for col, w in zip("ABCDEFGHI", (7, 58, 12, 10, 10, 10, 10, 10, 10)): ws.column_dimensions[col].width = w
+    ws.freeze_panes = f"D{FORM_FIRST}"
+    ws.print_title_rows = "6:7"; ws.page_setup.orientation = "portrait"; ws.page_setup.fitToWidth = 1; ws.sheet_properties.pageSetUpPr.fitToPage = True; ws.page_setup.fitToHeight = 0
+
 def data_sheet(name, src):
     ws = wb.create_sheet(name)
     ws["A1"], ws["B1"], ws["C1"], ws["D1"] = "Code", "Department", "Group", "X02 Completed by"
-    ws["A2"] = f"{'HOD self-assessment' if src=='HOD' else 'Visiting-team assessment'} — type in yellow cells. Row 1 = field code, row 2 = field, row 3 = section / unit / allowed answers."
+    ws["A2"] = f"AUTOMATIC — mirrors the {'HOD' if src=='HOD' else 'visiting-team'} columns of the department sheets. Do not type here."
+    ws["A2"].font = F(bold=True, color="B5441B")
     for j, (k, f, y) in enumerate(COLS, DATA_FIRST):
         c1 = ws.cell(1, j, k); c1.font = F(bold=True, color="FFFFFF"); c1.fill = HFILL; c1.alignment = CENTER
-        c2 = ws.cell(2, j, f["label"] + (f" ({y})" if y else "")); c2.font = F(size=8); c2.alignment = WRAP; c2.fill = SUB
-        allowed = {"chk": "Y/P/N/NA", "verify": "Y/P/N", "rate": "1–5", "tick": "Y if needed", "text": "text"}.get(f["kind"], f.get("unit") or "number")
-        c3 = ws.cell(3, j, f"{f['sec']} · {allowed}"); c3.font = F(size=8, italic=True, color="5B6578")
-        w = 34 if f["kind"] == "text" else 10 if f["kind"] in ("year", "num") else 8
-        ws.column_dimensions[L(j)].width = w
-        greyed = src == "HOD" and "HOD" not in f["forms"]
-        for r in range(R0, RN + 1):
-            cell = ws.cell(r, j); cell.fill = GREYF if greyed else INPUT; cell.border = BOX
-            if f["kind"] == "text": cell.alignment = WRAP
+        c2 = ws.cell(2 if j > DATA_FIRST + 3 else 3, j, None)
+        c3 = ws.cell(3, j, f["label"] + (f" ({y})" if y else "")); c3.font = F(size=8); c3.alignment = WRAP; c3.fill = SUB
+        ws.column_dimensions[L(j)].width = 30 if f["kind"] == "text" else 9
     for c in "ABCD": ws[f"{c}1"].font = F(bold=True, color="FFFFFF"); ws[f"{c}1"].fill = HFILL
-    ws.row_dimensions[2].height = 64; ws.row_dimensions[1].height = 18
+    ws.row_dimensions[3].height = 64
     for i, d in enumerate(DEPTS):
-        r = R0 + i; ws.cell(r, 1, f"=Departments!A{r}"); ws.cell(r, 2, f"=Departments!B{r}"); ws.cell(r, 3, f"=Departments!C{r}"); ws.cell(r, 4).fill = INPUT
+        r = R0 + i; sh = f"'{d['code']}'"
+        ws.cell(r, 1, f"=Departments!A{r}"); ws.cell(r, 2, f"=Departments!B{r}"); ws.cell(r, 3, f"=Departments!C{r}")
+        x = form_cell("X02", src); ws.cell(r, 4, f'=IF({sh}!{x}="","",{sh}!{x})')
+        for j, (k, f, y) in enumerate(COLS, DATA_FIRST):
+            x = form_cell(f["code"], src, y); ws.cell(r, j, f'=IF({sh}!{x}="","",{sh}!{x})')
     ws.column_dimensions["A"].width = 7; ws.column_dimensions["B"].width = 32; ws.column_dimensions["C"].width = 18; ws.column_dimensions["D"].width = 18
     ws.freeze_panes = ws.cell(R0, DATA_FIRST)
-    # validations
-    def addv(kinds, formula1, typ="list", **kw):
-        cols = [COL[k] for k, f, y in COLS if f["kind"] in kinds]
-        if not cols: return
-        v = DataValidation(type=typ, formula1=formula1, allow_blank=True, **kw); ws.add_data_validation(v)
-        for c in cols: v.add(f"{c}{R0}:{c}{RN}")
-    addv(("chk",), '"Y,P,N,NA"'); addv(("verify",), '"Y,P,N"'); addv(("tick",), '"Y"')
-    addv(("rate",), "1", typ="whole", operator="between", formula2="5")
-    addv(("year", "num"), "0", typ="decimal", operator="greaterThanOrEqual")
     return ws
 data_sheet("HOD_Data", "HOD"); data_sheet("Team_Data", "TEAM")
 
@@ -172,7 +246,7 @@ def metrics_sheet(name, data):
     for i in range(ND):
         r = R0 + i; has = f"$D{r}>0"
         ws.cell(r, 1, f"=Departments!A{r}"); ws.cell(r, 2, f"=Departments!B{r}"); ws.cell(r, 3, f"=Departments!C{r}")
-        ws.cell(r, 4, f"=COUNTA({data}!{COL[COLS[0][0]]}{r}:{LASTDATA}{r})")
+        ws.cell(r, 4, f"=SUMPRODUCT(--(LEN({data}!{COL[COLS[0][0]]}{r}:{LASTDATA}{r})>0))")
         ws.cell(r, 5, f'=IF(N({data}!{COL["A01"]}{r})>0,{data}!{COL["A01"]}{r},IF(Departments!D{r}>0,Departments!D{r},""))')
         for m in METS:
             if m["type"] == "perFac": fx = f'=IF(AND({has},$E{r}<>""),({terms(data, m["num"], r)})/$E{r},"")'
@@ -202,6 +276,9 @@ def metrics_sheet(name, data):
     ws.conditional_formatting.add(f"{MS[METS[0]['id']]}{R0}:{DC[DOMS[-1]['k']]}{RN}", ColorScaleRule(start_type="num", start_value=0, start_color="F7FBFC", end_type="num", end_value=100, end_color="3E8597"))
     return dict(MV=MV, MS=MS, DC=DC, IX=IX, BD=BD)
 HM = metrics_sheet("HOD_Metrics", "HOD_Data"); TM = metrics_sheet("Team_Metrics", "Team_Data")
+HM_IX, HM_BD, TM_IX, TM_BD = HM["IX"], HM["BD"], TM["IX"], TM["BD"]
+for i, d in enumerate(DEPTS):
+    form_sheet(wb.create_sheet(d["code"]), d, master_row=R0 + i)
 
 # ---------- Summary ----------
 sm = wb.create_sheet("Summary", 1)
@@ -335,6 +412,16 @@ for s in wb.worksheets:
     for row in s.iter_rows():
         for c in row:
             if c.font and c.font.name != "Arial": c.font = Font(name="Arial", size=c.font.size or 10, bold=c.font.bold, italic=c.font.italic, color=c.font.color)
-wb.move_sheet("Start Here", -wb.index(wb["Start Here"]))
+order = ["Start Here", "Dashboard", "Summary", "Dept_Profile", "Departments"] + [d["code"] for d in DEPTS] + ["Settings", "SWOT", "HOD_Data", "Team_Data", "HOD_Metrics", "Team_Metrics", "Field_Dictionary"]
+wb._sheets = [wb[n] for n in order]; wb.active = 0
 os.makedirs(os.path.join(ROOT, "excel"), exist_ok=True)
-out = os.path.join(ROOT, "excel", "YMC_RD_Master_Workbook.xlsx"); wb.save(out); print("saved", out, "sheets:", wb.sheetnames)
+out = os.path.join(ROOT, "excel", "YMC_RD_Master_Workbook.xlsx"); wb.save(out); print("saved", out, len(wb.sheetnames), "sheets")
+# ---------- standalone department files ----------
+ddir = os.path.join(ROOT, "excel", "departments"); os.makedirs(ddir, exist_ok=True)
+for d in DEPTS:
+    w2 = Workbook(); ws2 = w2.active; ws2.title = "Form"; form_sheet(ws2, d)
+    for row in ws2.iter_rows():
+        for c in row:
+            if c.font and c.font.name != "Arial": c.font = Font(name="Arial", size=c.font.size or 10, bold=c.font.bold, italic=c.font.italic, color=c.font.color)
+    w2.save(os.path.join(ddir, f"YMCRD_{d['code']}.xlsx"))
+print(len(DEPTS), "department files in", ddir)
